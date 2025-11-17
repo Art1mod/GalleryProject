@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link rel="stylesheet" href="css/headerstyle.css?v=2">
+    <link rel="stylesheet" href="css/searchbar.css?v=1">
 </head>
 <body>
     <header class="site-header">
@@ -15,10 +15,15 @@
                 <span class="word-project">CZECH</span>
                 <span class="word-web">REPUBLIC</span>
             </a>
+            <!-- Search bar -->
+            <form class="search-form" action="#" method="get">
+                <input type="text" name="q" class="search-input" placeholder="Search..." autocomplete="off">
+                <button type="submit" class="search-btn">Search</button>
+                <!-- Search results container -->
+                <ul id="search-results" class="search-results"></ul>
+            </form>
             <nav>
                 <ul class="nav-menu">
-                    <li><a href="#">Regions</a></li>
-                    <li><a href="#">News</a></li>
                     <li><a href="#">About us</a></li>
                 </ul>
             </nav>
@@ -26,3 +31,131 @@
     </header>
 </body>
 </html>
+
+
+<script>
+const searchInput = document.querySelector('.search-input');
+const resultsContainer = document.getElementById('search-results');
+
+const infoItems = [
+  "Prague", "Brno", "Ostrava",
+  "Charles Bridge", "Prague Castle",
+  "Trdelník", "Svíčková",
+  "Prague Spring Festival"
+];
+
+const STORAGE_KEY = 'searchHistory';
+
+// Load history from localStorage
+function getHistory() {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+}
+
+// Save a new search term to history (limit 3)
+function saveHistory(term) {
+    let history = getHistory();
+    history = history.filter(item => item.toLowerCase() !== term.toLowerCase());
+    history.unshift(term);
+    if (history.length > 3) history = history.slice(0, 3);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
+}
+
+// Delete a single history item
+function deleteHistoryItem(term) {
+    let history = getHistory();
+    history = history.filter(item => item.toLowerCase() !== term.toLowerCase());
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
+    showResults();
+}
+
+// Select an item from dropdown
+function selectItem(item) {
+    searchInput.value = item;
+    resultsContainer.style.display = 'none';
+    saveHistory(item);
+    window.location.href = `search-result.html?q=${encodeURIComponent(item)}`;
+}
+
+// Show results or history
+function showResults() {
+    const query = searchInput.value.toLowerCase();
+    resultsContainer.innerHTML = '';
+
+    let itemsToShow = [];
+    let isHistory = false; // Flag to indicate items are from history
+
+    if(query === '') {
+        // Show search history if input is empty
+        itemsToShow = getHistory();
+        isHistory = true;
+    } else {
+        // Show filtered infoItems
+        itemsToShow = infoItems.filter(item => item.toLowerCase().includes(query));
+    }
+
+    itemsToShow.forEach(item => {
+        const li = document.createElement('li');
+        li.style.display = 'flex';
+        li.style.justifyContent = 'space-between';
+        li.style.alignItems = 'center';
+        li.style.padding = '6px 10px';
+        li.style.cursor = 'pointer';
+
+        // Click on the entire line triggers selectItem
+        li.addEventListener('click', () => selectItem(item));
+
+        // Text span with CSS class
+        const spanText = document.createElement('span');
+        spanText.textContent = item;
+        spanText.classList.add('text'); // <- class for flex-grow in CSS
+        li.appendChild(spanText);
+
+        // Only add delete button for history items
+        if(isHistory) {
+            const deleteBtn = document.createElement('span');
+            deleteBtn.textContent = '×';
+            deleteBtn.classList.add('delete-btn');
+
+            deleteBtn.addEventListener('click', (e) => {
+                e.stopPropagation(); // prevent triggering selectItem
+                deleteHistoryItem(item);
+            });
+
+            li.appendChild(deleteBtn);
+        }
+
+        resultsContainer.appendChild(li);
+    });
+
+    resultsContainer.style.display = itemsToShow.length > 0 ? 'block' : 'none';
+}
+
+// Show dropdown when typing
+searchInput.addEventListener('input', showResults);
+
+// Show dropdown when user focuses on input
+searchInput.addEventListener('focus', showResults);
+
+// Hide results if clicking outside
+document.addEventListener('click', (e) => {
+    if(!searchInput.contains(e.target) && !resultsContainer.contains(e.target)) {
+        resultsContainer.style.display = 'none';
+    }
+});
+
+document.querySelector('.search-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const term = searchInput.value.trim();
+    if (term !== '') {
+        saveHistory(term);
+        window.location.href = `search-result.html?q=${encodeURIComponent(term)}`;
+    }
+});
+document.addEventListener('click', (e) => {
+    if (!searchInput.contains(e.target) && !resultsContainer.contains(e.target)) {
+        resultsContainer.style.display = 'none';
+    }
+});
+
+</script>
+

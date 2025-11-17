@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Result</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            padding: 40px;
+        }
+        h1 {
+            color: #007bff;
+        }
+    </style>
+</head>
+<body>
+    <h1>Search Result Page</h1>
+    <p id="result-text"></p>
+
+    <script>
+        // Get the search query from URL
+        const params = new URLSearchParams(window.location.search);
+        const query = params.get('q'); // ?q=searchterm
+        if(query) {
+            document.getElementById('result-text').textContent = `You searched for: "${query}"`;
+        }
+    </script>
+</body>
+</html>
