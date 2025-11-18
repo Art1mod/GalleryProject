@@ -8,23 +8,38 @@ const EXPLORE_DATA = [
         title: "Charles Bridge",
         location: "Prague",
         category: "Bridges",
-        image: "img/mainpage/charlesbridge.jpg",
-        description: "A historic bridge crossing the Vltava river in Prague, finished in the early 15th century. Adorned with 30 statues, it is a protected cultural monument."
+        image: "img/attractions/charles-bridge-1.jpg",
+        description: 
+            `
+            A 14th-century stone span in Prague, it links the Old Town 
+            with the Lesser Quarter across the Vltava River. Known for 
+            its Baroque statues, Gothic towers, lively performers, and 
+            centuries of legends, it offers sweeping views of the castle, 
+            riverbanks, and historic skyline, attracting crowds from sunrise 
+            to nightfall as a symbol of the city’s enduring charm and cultural vitality.
+            `
     },
     {
         id: 2,
         title: "Prague Castle",
         location: "Prague",
         category: "Castles & Chateaux",
-        image: "img/mainpage/czechswitzerland.jpg",
-        description: "The largest ancient castle in the world, a complex of palaces, churches, and gardens, serving as the office of the President of the Czech Republic."
+        image: "img/attractions/prague-castle-1.jpg",
+        description: 
+        `
+        A vast complex of palaces, churches, and gardens, 
+        it has long served as the seat of Bohemian kings, emperors, and presidents. 
+        Dominating the city skyline, it blends Romanesque, Gothic, 
+        and Baroque styles around the grand St. Vitus Cathedral. As the world’s largest ancient castle, 
+        it embodies Czech history and offers sweeping views over the Vltava and red rooftops.
+        `
     },
     {
         id: 3,
         title: "Spilberk Castle",
         location: "Brno",
         category: "Castles & Chateaux",
-        image: "img/mainpage/vranovnaddyji.jpg",
+        image: "",
         description: "A royal castle and fortress in Brno, which later gained notoriety as a harsh civil prison. Today, it houses the Brno City Museum."
     },
     {
@@ -32,7 +47,7 @@ const EXPLORE_DATA = [
         title: "Pravčice Gate",
         location: "Hřensko",
         category: "Natural Landmarks",
-        image: "img/mainpage/vranovnaddyji.jpg",
+        image: "",
         description: "The largest natural sandstone arch in Europe, located in Bohemian Switzerland National Park."
     },
     {
@@ -40,7 +55,7 @@ const EXPLORE_DATA = [
         title: "St. Vitus Cathedral",
         location: "Prague",
         category: "Religious Sites",
-        image: "img/mainpage/vranovnaddyji.jpg",
+        image: "",
         description: "A metropolitan cathedral in Prague, the largest and most important church in the country."
     },
     {
@@ -48,39 +63,7 @@ const EXPLORE_DATA = [
         title: "Astronomical Clock",
         location: "Prague",
         category: "Historic Towns & Squares",
-        image: "img/mainpage/vranovnaddyji.jpg",
-        description: "A medieval astronomical clock on the Old Town Hall. It is the third-oldest astronomical clock in the world and the oldest one still operating."
-    },
-    {
-        id: 7,
-        title: "Astronomical Clock",
-        location: "Prague",
-        category: "Historic Towns & Squares",
-        image: "img/mainpage/vranovnaddyji.jpg",
-        description: "A medieval astronomical clock on the Old Town Hall. It is the third-oldest astronomical clock in the world and the oldest one still operating."
-    },
-    {
-        id: 8,
-        title: "Astronomical Clock",
-        location: "Prague",
-        category: "Historic Towns & Squares",
-        image: "img/mainpage/vranovnaddyji.jpg",
-        description: "A medieval astronomical clock on the Old Town Hall. It is the third-oldest astronomical clock in the world and the oldest one still operating."
-    },
-    {
-        id: 9,
-        title: "Astronomical Clock",
-        location: "Prague",
-        category: "Historic Towns & Squares",
-        image: "img/mainpage/vranovnaddyji.jpg",
-        description: "A medieval astronomical clock on the Old Town Hall. It is the third-oldest astronomical clock in the world and the oldest one still operating."
-    },
-    {
-        id: 10,
-        title: "Astronomical Clock",
-        location: "Prague",
-        category: "Historic Towns & Squares",
-        image: "img/mainpage/vranovnaddyji.jpg",
+        image: "",
         description: "A medieval astronomical clock on the Old Town Hall. It is the third-oldest astronomical clock in the world and the oldest one still operating."
     },
     
@@ -101,6 +84,9 @@ const categoryFiltersEl = document.getElementById('category-filters');
 const resultsListEl = document.getElementById('results-list');
 const resultCountEl = document.getElementById('result-count');
 const applyBtn = document.getElementById('apply-filters-btn');
+
+/**/ 
+const resultsFeedEl = document.querySelector('.results-feed');
 
 let activeFilters = {
     location: [],
@@ -143,7 +129,7 @@ function renderResults(data) {
                     <h4>${item.title}</h4>
                     <p><strong>Location:</strong> ${item.location}</p>
                     <p><strong>Category:</strong> ${item.category}</p>
-                    <p>${item.description.substring(0, 100)}...</p>
+                    <p>${item.description.substring(0, 460)}</p> 
                 </div>
             </div>
         `;
@@ -152,6 +138,7 @@ function renderResults(data) {
     
     resultCountEl.textContent = data.length;
 }
+
 
 function applyFilters() {
     let filteredData = EXPLORE_DATA.filter(item => {

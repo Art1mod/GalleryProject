@@ -20,7 +20,7 @@
                 <span class="word-web">REPUBLIC</span>
             </a>
             <form class="search-form" action="#" method="get">
-                <input type="text" name="q" class="search-input" placeholder="Enter a city or a landmark..." autocomplete="off">
+                <input type="text" name="q" class="search-input" placeholder="Enter a landmark..." autocomplete="off">
                 <button type="submit" class="search-btn">Search</button>
                 <ul id="search-results" class="search-results"></ul>
             </form>
@@ -265,6 +265,12 @@ function scrollToSection(id, duration = 100) {
 let wheelTimeout = null;
 scrollContainer.addEventListener('wheel', (e) => {
   // note: keep passive: false in listener options where you attach it
+
+  if (resultsFeedEl && resultsFeedEl.contains(e.target)) {
+        
+        e.stopPropagation();
+        return; 
+    }
   e.preventDefault();
   if (isScrolling) return;
 
@@ -284,6 +290,10 @@ scrollContainer.addEventListener('wheel', (e) => {
   clearTimeout(wheelTimeout);
   wheelTimeout = setTimeout(() => { /* nothing needed, just rate-limits wheel */ }, 60);
 }, { passive: false });
+
+
+
+
 
 /* --------- optional: keyboard nav (arrow keys / pgup pgdown) --------- */
 document.addEventListener('keydown', (e) => {

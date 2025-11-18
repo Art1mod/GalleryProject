@@ -1,8 +1,10 @@
 /* Ensure main content is below the fixed header */
 .gallery-container {
     display: flex;
-    padding-top: 80px; /* Space for fixed header */
-    min-height: calc(100vh - 80px); /* Fill the remaining viewport height */
+    padding-top: 80px;  
+    min-height: calc(100vh - 80px); 
+    max-width: 1200px;
+    width: 1200px;
     background-color: #f4f4f4;
 }
 
@@ -12,6 +14,7 @@
     padding: 20px;
     background-color: #333;
     color: white;
+    height: 100%; /**/
     flex-shrink: 0; /* Prevents sidebar from shrinking */
     overflow-y: auto; /* Allows scrolling if filters get long */
 }
@@ -61,16 +64,18 @@
 .results-feed {
     flex-grow: 1; /* Takes up all remaining space */
     padding: 20px;
+    min-height: 100%;
     overflow-y: auto;
+    overscroll-behavior: contain;
 }
 
 .feed-header #result-count {
-    color: #333; /* Example: Change the number color to a distinct orange */
+    color: #333; 
     font-weight: bold;
 }
 
 .feed-header h2 {
-    color: #333; /* Change this to your desired color (e.g., #007bff for blue) */
+    color: #333; 
     margin-bottom: 0;
 }
 
@@ -83,8 +88,10 @@
 .results-list {
     display: grid;
     /* Two-column layout */
-    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); 
+    grid-template-columns: 1;
     gap: 30px;
+    max-width: 900px;
+    padding-bottom: 50px;
 }
 
 /* --- Result Card Styles --- */
@@ -95,12 +102,16 @@
     box-shadow: 0 2px 4px rgba(0,0,0,0.1);
     border-radius: 8px;
     overflow: hidden;
+    min-height: 180px;
+    width: 100%;
 }
 
 .card-image {
-    width: 40%;
-    min-width: 150px; /* Ensures image isn't tiny */
+    width: 200px; /* Fixed width for the image */
+    min-width: 200px; 
+    height: 250px;
     overflow: hidden;
+    flex-shrink: 0; /* Prevents image from shrinking */
 }
 
 .card-image img {
@@ -110,8 +121,12 @@
 }
 
 .card-details {
-    width: 60%;
+    /* Allow details to take the rest of the space */
+    width: 300px; 
+    flex-grow: 1; 
     padding: 15px;
+    /* Align content to the left */
+    text-align: left;
 }
 
 .card-details h4 {
