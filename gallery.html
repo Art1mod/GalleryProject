@@ -8,6 +8,8 @@
     <link rel="stylesheet" href="css/searchbar.css?v=1">
     <link rel="stylesheet" href="css/mainpageimages.css">
     <link rel="stylesheet" href="css/scrollsnap.css"> 
+    <link rel="stylesheet" href="css/searchtool.css">
+
 </head>
 <body>
     <header class="site-header">
@@ -47,19 +49,38 @@
         </section>
 
         <section class="page-section menu-section" id="section-menu">
-            <h2>Discover Czech Regions</h2>
-            <div class="menu-content">
-                <ul>
-                    <li><a href="#">Prague & Central Bohemia</a></li>
-                    <li><a href="#">South Moravia (Wine Region)</a></li>
-                    <li><a href="#">Bohemian Switzerland</a></li>
-                    <li><a href="#">Explore All Cities</a></li>
-                </ul>
-            </div>
+            <main class="gallery-container">
+                
+                <aside class="filter-sidebar">
+                    <div class="filter-group">
+                        <h3>Location</h3>
+                        <div id="location-filters" class="filter-options">
+                            </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <h3>Category</h3>
+                        <div id="category-filters" class="filter-options">
+                            </div>
+                    </div>
+                    
+                    <button id="apply-filters-btn" class="apply-btn">Apply Filters</button>
+                </aside>
+
+                <section class="results-feed">
+                    <div class="feed-header">
+                        <h2>Showing <span id="result-count">0</span> Results</h2>
+                    </div>
+                    <div id="results-list" class="results-list">
+                        </div>
+                </section>
+
+            </main>
         </section>
         
     </div>
     <script src="script.js"></script> 
+    <script src="searchtool.js"></script>
 </body>
 </html>
 
