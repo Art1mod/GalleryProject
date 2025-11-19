@@ -8,6 +8,34 @@
     <link rel="stylesheet" href="css/headerstyle.css">
     <link rel="stylesheet" href="css/details.css">
 </head>
+<style>
+    /* 1. Сбрасываем фиолетовый цвет посещенной ссылки */
+    a.nav-brand,
+    a.nav-brand:visited,
+    a.nav-brand:hover,
+    a.nav-brand:active {
+        color: inherit !important; /* !important заставит браузер послушаться */
+        text-decoration: none !important;
+    }
+
+    /* 2. Задаем цвета принудительно */
+    .word-explore {
+        color: #007BFF !important; /* Синий */
+    }
+
+    .word-czech {
+        color: #ffffff !important; /* Белый */
+    }
+
+    .word-republic {
+        color: #FF0000 !important; /* Красный */
+    }
+
+    /* 3. Обводка, чтобы белый был виден */
+    .nav-brand span {
+        text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+    }
+</style>
 <body>
 
     <header class="site-header">
