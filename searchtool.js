@@ -40,7 +40,7 @@ const EXPLORE_DATA = [
         location: "Brno",
         category: "Castles & Chateaux",
         image: "",
-        description: "A royal castle and fortress in Brno, which later gained notoriety as a harsh civil prison. Today, it houses the Brno City Museum."
+        description: "A royal castle A and fortress in Brno, which later gained notoriety as a harsh civil prison. Today, it houses the Brno City Museum."
     },
     {
         id: 4,
