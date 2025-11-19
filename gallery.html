@@ -266,11 +266,12 @@ let wheelTimeout = null;
 scrollContainer.addEventListener('wheel', (e) => {
   // note: keep passive: false in listener options where you attach it
 
-  if (resultsFeedEl && resultsFeedEl.contains(e.target)) {
-        
-        e.stopPropagation();
-        return; 
+  const hasVerticalScroll = resultsFeedEl.scrollHeight > resultsFeedEl.clientHeight;
+  if (resultsFeedEl && resultsFeedEl.contains(e.target) && hasVerticalScroll) {
+      return;
+      e.stopPropagation();
     }
+
   e.preventDefault();
   if (isScrolling) return;
 
