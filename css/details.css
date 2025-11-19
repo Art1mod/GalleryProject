@@ -1,0 +1,96 @@
+﻿/* details.css - Стили для страницы одной достопримечательности */
+
+/* Основной контейнер */
+.detail-page-container {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 20px;
+    font-family: sans-serif; /* Или твой основной шрифт */
+}
+
+/* Кнопка "Назад" */
+.back-button {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #555;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 16px;
+    transition: color 0.3s;
+}
+
+    .back-button:hover {
+        color: #d80032; /* Твой красный цвет */
+    }
+
+/* Верхняя часть (Картинка + Инфо) */
+.detail-top-section {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 40px;
+    align-items: flex-start;
+}
+
+/* Блок картинки */
+.detail-image-box {
+    flex: 1;
+    min-width: 300px;
+}
+
+    .detail-image-box img {
+        width: 100%;
+        height: auto;
+        border-radius: 8px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        border: 1px solid #ddd;
+    }
+
+/* Блок информации справа */
+.detail-info-box {
+    flex: 1.2;
+}
+
+    .detail-info-box h1 {
+        font-size: 36px;
+        margin-top: 0;
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+/* Список характеристик */
+.info-list {
+    list-style: none;
+    padding: 0;
+}
+
+    .info-list li {
+        padding: 15px 0;
+        border-bottom: 1px solid #eee;
+        font-size: 18px;
+        color: #555;
+    }
+
+        .info-list li strong {
+            color: #000;
+            margin-right: 10px;
+        }
+
+/* Описание снизу */
+.detail-description h2 {
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.detail-description p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #444;
+    margin-bottom: 20px;
+}
+
+/* Мобильная версия */
+@media (max-width: 768px) {
+    .detail-top-section {
+        flex-direction: column;
+    }
+}
