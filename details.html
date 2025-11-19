@@ -1,0 +1,162 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landmark Details</title>
+
+    <link rel="stylesheet" href="css/headerstyle.css">
+    <link rel="stylesheet" href="css/details.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="navbar-container">
+            <a href="gallery.html" class="nav-brand">
+                <span class="word-explore">EXPLORE</span>
+                <span class="word-czech">CZECH</span>
+                <span class="word-republic">REPUBLIC</span>
+            </a>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="#">About us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="detail-page-container">
+
+        <a href="gallery.html" class="back-button">← Back to Gallery</a>
+
+        <div class="detail-top-section">
+
+            <div class="detail-image-box">
+                <img id="detail-image" src="" alt="Landmark Image">
+            </div>
+
+            <div class="detail-info-box">
+                <h1 id="detail-title">Loading...</h1>
+                <ul class="info-list">
+                    <li><strong>Location:</strong> <span id="detail-location"></span></li>
+                    <li><strong>Category:</strong> <span id="detail-category"></span></li>
+
+                    <li><strong>Built / Founded:</strong> <span id="detail-built"></span></li>
+                    <li><strong>Best time of day:</strong> <span id="detail-time"></span></li>
+                    <li><strong>Best season:</strong> <span id="detail-season"></span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="detail-description">
+            <h2>About this landmark</h2>
+            <p id="detail-desc">
+            </p>
+        </div>
+
+    </main>
+
+    <script>
+        // 1. DATA (Я добавил сюда поля built, bestTime, season)
+        const EXPLORE_DATA = [
+        {
+        id: 1,
+        title: "Charles Bridge",
+        location: "Prague",
+        category: "Bridges",
+        built: "1357",
+        bestTime: "Sunrise or Late Night (to avoid crowds)",
+        season: "Spring or Autumn",
+        image: "img/attractions/charles-bridge-1.jpg",
+        description: "A 14th-century stone span in Prague, it links the Old Town with the Lesser Quarter across the Vltava River. Known for its Baroque statues, Gothic towers, lively performers, and centuries of legends, it offers sweeping views of the castle, riverbanks, and historic skyline."
+        },
+        {
+        id: 2,
+        title: "Prague Castle",
+        location: "Prague",
+        category: "Castles & Chateaux",
+        built: "9th Century (approx. 870)",
+        bestTime: "Morning (opens at 6:00)",
+        season: "All year round",
+        image: "img/attractions/prague-castle-1.jpg",
+        description: "A vast complex of palaces, churches, and gardens, it has long served as the seat of Bohemian kings, emperors, and presidents. Dominating the city skyline, it blends Romanesque, Gothic, and Baroque styles around the grand St. Vitus Cathedral."
+        },
+        {
+        id: 3,
+        title: "Spilberk Castle",
+        location: "Brno",
+        category: "Castles & Chateaux",
+        built: "13th Century",
+        bestTime: "Afternoon",
+        season: "Summer (for park walks)",
+        image: "",
+        description: "A royal castle and fortress in Brno, which later gained notoriety as a harsh civil prison. Today, it houses the Brno City Museum and offers great views of the city."
+        },
+        {
+        id: 4,
+        title: "Pravčice Gate",
+        location: "Hřensko",
+        category: "Natural Landmarks",
+        built: "Natural Formation",
+        bestTime: "Early Morning",
+        season: "Late Spring to Early Autumn",
+        image: "",
+        description: "The largest natural sandstone arch in Europe, located in Bohemian Switzerland National Park. A breathtaking natural wonder surrounded by forests."
+        },
+        {
+        id: 5,
+        title: "St. Vitus Cathedral",
+        location: "Prague",
+        category: "Religious Sites",
+        built: "1344",
+        bestTime: "Morning (good light)",
+        season: "All year round",
+        image: "",
+        description: "A metropolitan cathedral in Prague, the largest and most important church in the country. It is an excellent example of Gothic architecture."
+        },
+        {
+        id: 6,
+        title: "Astronomical Clock",
+        location: "Prague",
+        category: "Historic Towns & Squares",
+        built: "1410",
+        bestTime: "Just before the hour strikes",
+        season: "All year round",
+        image: "",
+        description: "A medieval astronomical clock on the Old Town Hall. It is the third-oldest astronomical clock in the world and the oldest one still operating."
+        }
+        ];
+
+        // 2. Get ID from URL
+        const params = new URLSearchParams(window.location.search);
+        const currentId = parseInt(params.get('id'));
+
+        // 3. Find item in data
+        const item = EXPLORE_DATA.find(place => place.id === currentId);
+
+        // 4. Populate HTML
+        if (item) {
+        document.getElementById('detail-image').src = item.image;
+        document.getElementById('detail-title').textContent = item.title;
+
+        // Заполняем старые поля
+        document.getElementById('detail-location').textContent = item.location;
+        document.getElementById('detail-category').textContent = item.category;
+
+        // Заполняем НОВЫЕ поля
+        document.getElementById('detail-built').textContent = item.built;
+        document.getElementById('detail-time').textContent = item.bestTime;
+        document.getElementById('detail-season').textContent = item.season;
+
+        document.getElementById('detail-desc').textContent = item.description;
+
+        document.title = item.title + " - Explore Czech Republic";
+        } else {
+        document.querySelector('.detail-info-box').innerHTML = "<h1>Not Found</h1><p>Sorry, we couldn't find this landmark.</p>";
+        document.getElementById('detail-image').style.display = 'none';
+        }
+    </script>
+
+</body>
+</html>

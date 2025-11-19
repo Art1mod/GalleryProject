@@ -126,7 +126,11 @@ function renderResults(data) {
                     <img src="${item.image}" alt="${item.title}">
                 </div>
                 <div class="card-details">
-                    <h4>${item.title}</h4>
+                    
+                    <a href="details.html?id=${item.id}" class="landmark-link">
+                        <h4>${item.title}</h4>
+                    </a>
+
                     <p><strong>Location:</strong> ${item.location}</p>
                     <p><strong>Category:</strong> ${item.category}</p>
                     <p>${item.description.substring(0, 460)}</p> 
