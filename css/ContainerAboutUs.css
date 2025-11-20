@@ -1,0 +1,83 @@
+body {
+    /* Основные настройки, чтобы сайт выглядел аккуратно */
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    color: #333; 
+
+    
+    background-image: url('../img/prague-view.jpg'); 
+    
+    
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center center;
+    background-repeat: no-repeat; 
+}
+
+
+.content-wrapper {
+    
+    display: flex;
+    justify-content: center; 
+    
+    
+    padding: 40px 20px; 
+}
+
+
+.text-box {
+    width: 100%; 
+    max-width: 750px; 
+    border: 2px solid black; 
+    border-radius: 50px;
+    background-color: white;  
+    padding: 30px; 
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.2); 
+}
+
+
+.text-box h2 {
+    text-align: center;
+    color: #0056b3; 
+    margin-top: 0;
+    margin-bottom: 25px;
+    font-size: 1.8em;
+    border-bottom: 2px solid #ccc;
+    padding-bottom: 10px;
+}
+
+
+.text-box p {
+    font-family: Arial, sans-serif;
+    font-size: 1.05em;
+    line-height: 1.7; 
+    color: #555;
+    margin-bottom: 15px;
+}
+
+
+.team-list-section {
+    margin-top: 25px; 
+    border-top: 1px dashed #ccc; 
+    padding-top: 15px;
+}
+
+.team-list-section p {
+    margin-bottom: 5px; 
+    font-weight: bold; 
+    color: #333;
+}
+
+.team-list {
+    list-style: none; 
+    padding-left: 0; 
+    margin-top: 5px;
+}
+
+.team-list li {
+    font-size: 1em;
+    line-height: 1.4;
+    color: #555;
+}
