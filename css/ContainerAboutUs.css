@@ -1,0 +1,113 @@
+/* --- 1. Анимация появления (Всплытие) --- */
+@keyframes float-up {
+    0% { opacity: 0; transform: translateY(50px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* --- 2. Анимация рамки (Блик на лезвии) --- */
+@keyframes blade-shimmer {
+    0% { background-position: 0% 0%, 0% 50%; }
+    100% { background-position: 0% 0%, 100% 50%; }
+}
+
+/* --- 3. Основные стили --- */
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    color: #333; 
+    background-image: url('../img/prague-view.jpg'); 
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center center;
+    background-repeat: no-repeat; 
+}
+
+.content-wrapper {
+    display: flex;
+    justify-content: center; 
+    padding: 40px 20px; 
+    overflow: hidden; 
+}
+
+.text-box {
+    width: 100%; 
+    max-width: 750px; 
+    
+    /* --- НАСТРОЙКИ РАМКИ-КАТАНЫ --- */
+    border: 4px solid transparent; 
+    border-radius: 50px;
+
+    /* Двойной фон: белый внутри, градиент в рамке */
+    background-image: 
+        linear-gradient(white, white), 
+        linear-gradient(90deg, #11457E, #00c6ff, #ffffff, #D7141A, #11457E);
+        
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    background-size: 100% 100%, 300% 100%;
+    
+    /* Анимации: появление + блеск рамки */
+    animation: 
+        float-up 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards,
+        blade-shimmer 4s linear infinite;
+    
+    /* ----------------------------- */
+
+    padding: 30px; 
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); 
+    opacity: 0; 
+}
+
+.text-box h2 {
+    text-align: center;
+    color: #0056b3; 
+    margin-top: 0;
+    margin-bottom: 25px;
+    font-size: 1.8em;
+    border-bottom: 2px solid #ccc;
+    padding-bottom: 10px;
+}
+
+.text-box p {
+    font-family: Arial, sans-serif;
+    font-size: 1.05em;
+    line-height: 1.7; 
+    color: #555;
+    margin-bottom: 15px;
+}
+
+/* --- СЕКЦИЯ С ИМЕНАМИ (ИЗМЕНЕНО) --- */
+.team-list-section {
+    margin-top: 25px; 
+    border-top: 1px dashed #ccc; 
+    padding-top: 15px;
+    
+    /* ГЛАВНОЕ ИЗМЕНЕНИЕ: Центрируем всё содержимое этого блока */
+    text-align: center; 
+    
+    /* Опционально: можно добавить отступы слева/справа, если текст слишком широкий, 
+       но для имен обычно это не нужно */
+}
+
+.team-list-section p {
+    margin-bottom: 10px; /* Чуть больше отступ после заголовка */
+    font-weight: bold; 
+    color: #333;
+}
+
+.team-list {
+    list-style: none; 
+    padding-left: 0; 
+    margin-top: 5px;
+    /* Убеждаемся, что сам список не имеет внешних отступов, сбивающих центровку */
+    margin: 0; 
+    padding: 0;
+}
+
+.team-list li {
+    font-size: 1.1em; /* Чуть увеличил шрифт имен для красоты */
+    line-height: 1.6;
+    color: #555;
+}
