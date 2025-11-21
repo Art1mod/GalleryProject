@@ -5,32 +5,132 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Landmark Details</title>
 
-    <link rel="stylesheet" href="css/headerstyle.css?v=99">
+    <link rel="stylesheet" href="css/headerstyle.css">
     <link rel="stylesheet" href="css/details.css">
-
-    <style>
-        a.nav-brand, a.nav-brand:visited, a.nav-brand:hover, a.nav-brand:active {
-            color: inherit !important;
-            text-decoration: none !important;
-        }
-
-        .word-explore {
-            color: #007BFF !important;
-        }
-
-        .word-czech {
-            color: #ffffff !important;
-        }
-
-        .word-republic {
-            color: #FF0000 !important;
-        }
-
-        .nav-brand span {
-            text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
-        }
-    </style>
 </head>
+<style>
+    /* === Стили навигации (как было раньше) === */
+    a.nav-brand, a.nav-brand:visited, a.nav-brand:hover, a.nav-brand:active {
+        color: inherit !important;
+        text-decoration: none !important;
+    }
+
+    .word-explore {
+        color: #007BFF !important;
+    }
+
+    .word-czech {
+        color: #ffffff !important;
+    }
+
+    .word-republic {
+        color: #FF0000 !important;
+    }
+
+    .nav-brand span {
+        text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+    }
+
+    /* === НОВЫЕ СТИЛИ ДЛЯ КНОПКИ И ГАЛЕРЕИ === */
+
+    /* Кнопка Show more photos */
+    .show-photos-btn {
+        display: block;
+        width: 100%;
+        margin-top: 15px;
+        padding: 12px 0;
+        background-color: transparent;
+        border: 1px solid #333;
+        border-radius: 5px;
+        color: #333;
+        font-size: 16px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-align: center;
+    }
+
+        .show-photos-btn:hover {
+            background-color: #f0f0f0;
+            border-color: #000;
+        }
+
+    /* Модальное окно (Lightbox) */
+    .modal {
+        display: none; /* Скрыто по умолчанию */
+        position: fixed;
+        z-index: 9999;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.9); /* Черный фон */
+    }
+
+    /* Картинка внутри модального окна */
+    .modal-content {
+        margin: auto;
+        display: block;
+        max-width: 80%;
+        max-height: 80vh;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        border-radius: 5px;
+        box-shadow: 0 0 20px rgba(255,255,255,0.1);
+    }
+
+    /* Кнопка закрытия (крестик) */
+    .close-modal {
+        position: absolute;
+        top: 20px;
+        right: 35px;
+        color: #f1f1f1;
+        font-size: 40px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+        .close-modal:hover {
+            color: #bbb;
+        }
+
+    /* Кнопка NEXT */
+    .next-btn {
+        position: absolute;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        background-color: #007BFF;
+        color: white;
+        padding: 10px 30px;
+        border: none;
+        border-radius: 25px;
+        font-size: 18px;
+        cursor: pointer;
+    }
+
+        .next-btn:hover {
+            background-color: #0056b3;
+        }
+
+    /* Анимация появления */
+    .modal-content {
+        animation-name: zoom;
+        animation-duration: 0.3s;
+    }
+
+    @keyframes zoom {
+        from {
+            transform: translate(-50%, -50%) scale(0)
+        }
+
+        to {
+            transform: translate(-50%, -50%) scale(1)
+        }
+    }
+</style>
 <body>
 
     <header class="site-header">
@@ -50,11 +150,15 @@
     </header>
 
     <main class="detail-page-container">
+
         <a href="gallery.html" class="back-button">← Back to Gallery</a>
 
         <div class="detail-top-section">
+
             <div class="detail-image-box">
                 <img id="detail-image" src="" alt="Landmark Image">
+
+                <button id="open-gallery-btn" class="show-photos-btn">Show more photos</button>
             </div>
 
             <div class="detail-info-box">
@@ -62,9 +166,10 @@
                 <ul class="info-list">
                     <li><strong>Location:</strong> <span id="detail-location"></span></li>
                     <li><strong>Category:</strong> <span id="detail-category"></span></li>
-                    <li><strong>Built / Founded:</strong> <span id="detail-built"></span></li>
-                    <li><strong>Best time of day:</strong> <span id="detail-time"></span></li>
-                    <li><strong>Best season:</strong> <span id="detail-season"></span></li>
+
+                    <li id="li-built"><strong>Built / Founded:</strong> <span id="detail-built"></span></li>
+                    <li id="li-time"><strong>Best time of day:</strong> <span id="detail-time"></span></li>
+                    <li id="li-season"><strong>Best season:</strong> <span id="detail-season"></span></li>
                 </ul>
             </div>
         </div>
@@ -74,736 +179,724 @@
             <p id="detail-desc"></p>
         </div>
 
-        <div id="gallery-modal" class="modal">
-            <span class="close-modal">&times;</span>
-
-            <div class="modal-header">
-                <button class="nav-btn blue-btn" onclick="changeSlide(-1)">&#8592; Previous</button>
-                <div class="modal-counter-box">
-                    <span id="current-slide">1</span> / <span id="total-slides">--</span>
-                    <div id="modal-caption-text">Landmark</div>
-                </div>
-                <button class="nav-btn blue-btn" onclick="changeSlide(1)">Next &#8594;</button>
-            </div>
-
-            <div class="modal-carousel">
-                <img id="img-prev" class="side-img" onclick="changeSlide(-1)">
-                <img id="img-current" class="main-img">
-                <img id="img-next" class="side-img" onclick="changeSlide(1)">
-            </div>
-
-            <div class="modal-footer">
-                <div class="arrow-icon" onclick="changeSlide(-1)">&#10094;</div>
-                <div class="arrow-icon" onclick="changeSlide(1)">&#10095;</div>
-            </div>
-        </div>
     </main>
 
+    <div id="myModal" class="modal">
+        <span class="close-modal">&times;</span>
+        <img class="modal-content" id="img01">
+        <button id="next-photo-btn" class="next-btn">Next Photo →</button>
+    </div>
+
     <script>
-        
-       
-           const EXPLORE_DATA = [
+
+
+        const EXPLORE_DATA = [
         // --- PRAGUE CORE (1-12) ---
         {
-            id: 1,
-            title: "Charles Bridge",
-            location: "Prague",
-            category: "Bridges",
-            image: "img/attractions/charles-bridge-1.jpg",
-            built: "1357",
-            bestTime: "Sunrise",
-            season: "Spring / Autumn",
-            description: "A 14th-century stone span in Prague, linking the Old Town with the Lesser Quarter. Famous for its baroque statues and artists.",
-            gallery: ["img/CharlesBridge/1.jpg", "img/CharlesBridge/2.jpg", "img/CharlesBridge/3.jpg"]
+        id: 1,
+        title: "Charles Bridge",
+        location: "Prague",
+        category: "Bridges",
+        image: "img/attractions/charles-bridge-1.jpg",
+        built: "1357",
+        bestTime: "Sunrise",
+        season: "Spring / Autumn",
+        description: "A 14th-century stone span in Prague, linking the Old Town with the Lesser Quarter. Famous for its baroque statues and artists.",
+        gallery: ["img/CharlesBridge/1.jpg", "img/CharlesBridge/2.jpg", "img/CharlesBridge/3.jpg"]
         },
         {
-            id: 2,
-            title: "Prague Castle",
-            location: "Prague",
-            category: "Castles & Chateaux",
-            image: "img/attractions/prague-castle-1.jpg",
-            built: "Approx. 870",
-            bestTime: "Morning (9:00)",
-            season: "All year round",
-            description: "The largest ancient castle in the world, seat of Czech kings and presidents. A complex of palaces and cathedrals.",
-            gallery: ["img/PragueCastle/1.jpg", "img/PragueCastle/2.jpg", "img/PragueCastle/3.jpg"]
+        id: 2,
+        title: "Prague Castle",
+        location: "Prague",
+        category: "Castles & Chateaux",
+        image: "img/attractions/prague-castle-1.jpg",
+        built: "Approx. 870",
+        bestTime: "Morning (9:00)",
+        season: "All year round",
+        description: "The largest ancient castle in the world, seat of Czech kings and presidents. A complex of palaces and cathedrals.",
+        gallery: ["img/PragueCastle/1.jpg", "img/PragueCastle/2.jpg", "img/PragueCastle/3.jpg"]
         },
         {
-            id: 3,
-            title: "St. Vitus Cathedral",
-            location: "Prague",
-            category: "Religious Sites",
-            image: "img/attractions/st-vitus-cathedral-1.jpg",
-            built: "1344",
-            bestTime: "Morning (Light)",
-            season: "All year round",
-            description: "A Gothic masterpiece located within Prague Castle. It contains the tombs of Bohemian kings and the Crown Jewels.",
-            gallery: ["img/StVitus/1.jpg", "img/StVitus/2.jpg", "img/StVitus/3.jpg"]
+        id: 3,
+        title: "St. Vitus Cathedral",
+        location: "Prague",
+        category: "Religious Sites",
+        image: "img/attractions/st-vitus-cathedral-1.jpg",
+        built: "1344",
+        bestTime: "Morning (Light)",
+        season: "All year round",
+        description: "A Gothic masterpiece located within Prague Castle. It contains the tombs of Bohemian kings and the Crown Jewels.",
+        gallery: ["img/StVitus/1.jpg", "img/StVitus/2.jpg", "img/StVitus/3.jpg"]
         },
         {
-            id: 4,
-            title: "Old Town Square",
-            location: "Prague",
-            category: "Historic Towns & Squares",
-            image: "img/attractions/old-town-square-1.jpg",
-            built: "12th Century",
-            bestTime: "Early Morning",
-            season: "December (Xmas Market)",
-            description: "The historic heart of Prague, surrounded by baroque buildings, Gothic churches, and the Astronomical Clock.",
-            gallery: ["img/OldTownSquare/1.jpg", "img/OldTownSquare/2.jpg", "img/OldTownSquare/3.jpg"]
+        id: 4,
+        title: "Old Town Square",
+        location: "Prague",
+        category: "Historic Towns & Squares",
+        image: "img/attractions/old-town-square-1.jpg",
+        built: "12th Century",
+        bestTime: "Early Morning",
+        season: "December (Xmas Market)",
+        description: "The historic heart of Prague, surrounded by baroque buildings, Gothic churches, and the Astronomical Clock.",
+        gallery: ["img/OldTownSquare/1.jpg", "img/OldTownSquare/2.jpg", "img/OldTownSquare/3.jpg"]
         },
         {
-            id: 5,
-            title: "Astronomical Clock",
-            location: "Prague",
-            category: "Historic Towns & Squares",
-            image: "img/attractions/astronomical-clock-1.jpg",
-            built: "1410",
-            bestTime: "XX:55 (Before hour)",
-            season: "All year round",
-            description: "The third-oldest astronomical clock in the world and the oldest one still operating. Shows the Walk of the Apostles.",
-            gallery: ["img/AstroClock/1.jpg", "img/AstroClock/2.jpg", "img/AstroClock/3.jpg"]
+        id: 5,
+        title: "Astronomical Clock",
+        location: "Prague",
+        category: "Historic Towns & Squares",
+        image: "img/attractions/astronomical-clock-1.jpg",
+        built: "1410",
+        bestTime: "XX:55 (Before hour)",
+        season: "All year round",
+        description: "The third-oldest astronomical clock in the world and the oldest one still operating. Shows the Walk of the Apostles.",
+        gallery: ["img/AstroClock/1.jpg", "img/AstroClock/2.jpg", "img/AstroClock/3.jpg"]
         },
         {
-            id: 6,
-            title: "Wenceslas Square",
-            location: "Prague",
-            category: "Historic Towns & Squares",
-            image: "img/attractions/wenceslas-square-1.jpg",
-            built: "1348",
-            bestTime: "Afternoon",
-            season: "All year round",
-            description: "A vibrant boulevard in the New Town, dominated by the National Museum. A site of many historic events.",
-            gallery: ["img/Wenceslas/1.jpg", "img/Wenceslas/2.jpg", "img/Wenceslas/3.jpg"]
+        id: 6,
+        title: "Wenceslas Square",
+        location: "Prague",
+        category: "Historic Towns & Squares",
+        image: "img/attractions/wenceslas-square-1.jpg",
+        built: "1348",
+        bestTime: "Afternoon",
+        season: "All year round",
+        description: "A vibrant boulevard in the New Town, dominated by the National Museum. A site of many historic events.",
+        gallery: ["img/Wenceslas/1.jpg", "img/Wenceslas/2.jpg", "img/Wenceslas/3.jpg"]
         },
         {
-            id: 7,
-            title: "The Jewish Quarter",
-            location: "Prague",
-            category: "Historic Towns & Squares",
-            image: "img/attractions/jewish-quarter-1.jpg",
-            built: "13th Century",
-            bestTime: "Weekdays",
-            season: "Spring",
-            description: "Josefov preserves centuries of Jewish history, featuring six synagogues and the Old Jewish Cemetery.",
-            gallery: ["img/Josefov/1.jpg", "img/Josefov/2.jpg", "img/Josefov/3.jpg"]
+        id: 7,
+        title: "The Jewish Quarter",
+        location: "Prague",
+        category: "Historic Towns & Squares",
+        image: "img/attractions/jewish-quarter-1.jpg",
+        built: "13th Century",
+        bestTime: "Weekdays",
+        season: "Spring",
+        description: "Josefov preserves centuries of Jewish history, featuring six synagogues and the Old Jewish Cemetery.",
+        gallery: ["img/Josefov/1.jpg", "img/Josefov/2.jpg", "img/Josefov/3.jpg"]
         },
         {
-            id: 8,
-            title: "Vyšehrad",
-            location: "Prague",
-            category: "Castles & Chateaux",
-            image: "img/attractions/vysehrad-1.jpg",
-            built: "10th Century",
-            bestTime: "Sunset",
-            season: "Summer (Parks)",
-            description: "A historic fort on a hill over the Vltava. Features a basilica, a cemetery for famous Czechs, and great views.",
-            gallery: ["img/Vysehrad/1.jpg", "img/Vysehrad/2.jpg", "img/Vysehrad/3.jpg"]
+        id: 8,
+        title: "Vyšehrad",
+        location: "Prague",
+        category: "Castles & Chateaux",
+        image: "img/attractions/vysehrad-1.jpg",
+        built: "10th Century",
+        bestTime: "Sunset",
+        season: "Summer (Parks)",
+        description: "A historic fort on a hill over the Vltava. Features a basilica, a cemetery for famous Czechs, and great views.",
+        gallery: ["img/Vysehrad/1.jpg", "img/Vysehrad/2.jpg", "img/Vysehrad/3.jpg"]
         },
         {
-            id: 9,
-            title: "Strahov Monastery",
-            location: "Prague",
-            category: "Religious Sites",
-            image: "img/attractions/strahov-monastery-1.jpg",
-            built: "1143",
-            bestTime: "Midday",
-            season: "All year round",
-            description: "Famous for its magnificent Baroque library halls and panoramic views of the city.",
-            gallery: ["img/Strahov/1.jpg", "img/Strahov/2.jpg", "img/Strahov/3.jpg"]
+        id: 9,
+        title: "Strahov Monastery",
+        location: "Prague",
+        category: "Religious Sites",
+        image: "img/attractions/strahov-monastery-1.jpg",
+        built: "1143",
+        bestTime: "Midday",
+        season: "All year round",
+        description: "Famous for its magnificent Baroque library halls and panoramic views of the city.",
+        gallery: ["img/Strahov/1.jpg", "img/Strahov/2.jpg", "img/Strahov/3.jpg"]
         },
         {
-            id: 10,
-            title: "The Dancing House",
-            location: "Prague",
-            category: "Historic Towns & Squares",
-            image: "img/attractions/dancing-house-1.jpg",
-            built: "1996",
-            bestTime: "Golden Hour",
-            season: "All year round",
-            description: "A modern architecture icon by Frank Gehry, resembling a dancing couple (Fred and Ginger).",
-            gallery: ["img/DancingHouse/1.jpg", "img/DancingHouse/2.jpg", "img/DancingHouse/3.jpg"]
+        id: 10,
+        title: "The Dancing House",
+        location: "Prague",
+        category: "Historic Towns & Squares",
+        image: "img/attractions/dancing-house-1.jpg",
+        built: "1996",
+        bestTime: "Golden Hour",
+        season: "All year round",
+        description: "A modern architecture icon by Frank Gehry, resembling a dancing couple (Fred and Ginger).",
+        gallery: ["img/DancingHouse/1.jpg", "img/DancingHouse/2.jpg", "img/DancingHouse/3.jpg"]
         },
         {
-            id: 11,
-            title: "Petřín Tower",
-            location: "Prague",
-            category: "Historic Towns & Squares",
-            image: "img/attractions/petrin-tower-1.jpg",
-            built: "1891",
-            bestTime: "Clear Day",
-            season: "Spring (Blossoms)",
-            description: "A mini Eiffel Tower on Petřín Hill. Offers the best panoramic views of Prague.",
-            gallery: ["img/Petrin/1.jpg", "img/Petrin/2.jpg", "img/Petrin/3.jpg"]
+        id: 11,
+        title: "Petřín Tower",
+        location: "Prague",
+        category: "Historic Towns & Squares",
+        image: "img/attractions/petrin-tower-1.jpg",
+        built: "1891",
+        bestTime: "Clear Day",
+        season: "Spring (Blossoms)",
+        description: "A mini Eiffel Tower on Petřín Hill. Offers the best panoramic views of Prague.",
+        gallery: ["img/Petrin/1.jpg", "img/Petrin/2.jpg", "img/Petrin/3.jpg"]
         },
         {
-            id: 12,
-            title: "Golden Lane",
-            location: "Prague",
-            category: "Castles & Chateaux",
-            image: "img/attractions/golden-lane-1.jpg",
-            built: "16th Century",
-            bestTime: "Late Afternoon",
-            season: "All year round",
-            description: "A picturesque street of tiny houses inside the Castle complex. Franz Kafka once lived here.",
-            gallery: ["img/GoldenLane/1.jpg", "img/GoldenLane/2.jpg", "img/GoldenLane/3.jpg"]
+        id: 12,
+        title: "Golden Lane",
+        location: "Prague",
+        category: "Castles & Chateaux",
+        image: "img/attractions/golden-lane-1.jpg",
+        built: "16th Century",
+        bestTime: "Late Afternoon",
+        season: "All year round",
+        description: "A picturesque street of tiny houses inside the Castle complex. Franz Kafka once lived here.",
+        gallery: ["img/GoldenLane/1.jpg", "img/GoldenLane/2.jpg", "img/GoldenLane/3.jpg"]
         },
 
         // --- CASTLES & CHATEAUX (13-25) ---
         {
-            id: 13,
-            title: "Karlštejn Castle",
-            location: "Karlštejn",
-            category: "Castles & Chateaux",
-            image: "img/attractions/karlstejn-castle-1.jpg",
-            built: "1348",
-            bestTime: "Morning",
-            season: "Autumn",
-            description: "A majestic Gothic fortress founded by Charles IV to store the Royal Treasures.",
-            gallery: ["img/Karlstejn/1.jpg", "img/Karlstejn/2.jpg", "img/Karlstejn/3.jpg"]
+        id: 13,
+        title: "Karlštejn Castle",
+        location: "Karlštejn",
+        category: "Castles & Chateaux",
+        image: "img/attractions/karlstejn-castle-1.jpg",
+        built: "1348",
+        bestTime: "Morning",
+        season: "Autumn",
+        description: "A majestic Gothic fortress founded by Charles IV to store the Royal Treasures.",
+        gallery: ["img/Karlstejn/1.jpg", "img/Karlstejn/2.jpg", "img/Karlstejn/3.jpg"]
         },
         {
-            id: 14,
-            title: "Hluboká Castle",
-            location: "Hluboká nad Vltavou",
-            category: "Castles & Chateaux",
-            image: "img/attractions/hluboka-castle-1.jpg",
-            built: "13th Century",
-            bestTime: "Sunny Day",
-            season: "Summer",
-            description: "A stunning white Neo-Gothic chateau inspired by Windsor Castle, surrounded by a large park.",
-            gallery: ["img/Hluboka/1.jpg", "img/Hluboka/2.jpg", "img/Hluboka/3.jpg"]
+        id: 14,
+        title: "Hluboká Castle",
+        location: "Hluboká nad Vltavou",
+        category: "Castles & Chateaux",
+        image: "img/attractions/hluboka-castle-1.jpg",
+        built: "13th Century",
+        bestTime: "Sunny Day",
+        season: "Summer",
+        description: "A stunning white Neo-Gothic chateau inspired by Windsor Castle, surrounded by a large park.",
+        gallery: ["img/Hluboka/1.jpg", "img/Hluboka/2.jpg", "img/Hluboka/3.jpg"]
         },
         {
-            id: 15,
-            title: "Konopiště Chateau",
-            location: "Benešov",
-            category: "Castles & Chateaux",
-            image: "img/attractions/konopiste-chateau-1.jpg",
-            built: "13th Century",
-            bestTime: "Morning",
-            season: "June (Roses)",
-            description: "The last residence of Archduke Franz Ferdinand. Famous for its hunting trophies and rose gardens.",
-            gallery: ["img/Konopiste/1.jpg", "img/Konopiste/2.jpg", "img/Konopiste/3.jpg"]
+        id: 15,
+        title: "Konopiště Chateau",
+        location: "Benešov",
+        category: "Castles & Chateaux",
+        image: "img/attractions/konopiste-chateau-1.jpg",
+        built: "13th Century",
+        bestTime: "Morning",
+        season: "June (Roses)",
+        description: "The last residence of Archduke Franz Ferdinand. Famous for its hunting trophies and rose gardens.",
+        gallery: ["img/Konopiste/1.jpg", "img/Konopiste/2.jpg", "img/Konopiste/3.jpg"]
         },
         {
-            id: 16,
-            title: "Lednice Chateau",
-            location: "Lednice",
-            category: "Castles & Chateaux",
-            image: "img/attractions/lednice-chateau-1.jpg",
-            built: "19th Century",
-            bestTime: "Afternoon",
-            season: "Summer",
-            description: "A Neo-Gothic masterpiece in the UNESCO-listed Lednice-Valtice area, featuring a tropical greenhouse.",
-            gallery: ["img/Lednice/1.jpg", "img/Lednice/2.jpg", "img/Lednice/3.jpg"]
+        id: 16,
+        title: "Lednice Chateau",
+        location: "Lednice",
+        category: "Castles & Chateaux",
+        image: "img/attractions/lednice-chateau-1.jpg",
+        built: "19th Century",
+        bestTime: "Afternoon",
+        season: "Summer",
+        description: "A Neo-Gothic masterpiece in the UNESCO-listed Lednice-Valtice area, featuring a tropical greenhouse.",
+        gallery: ["img/Lednice/1.jpg", "img/Lednice/2.jpg", "img/Lednice/3.jpg"]
         },
         {
-            id: 17,
-            title: "Křivoklát Castle",
-            location: "Křivoklát",
-            category: "Castles & Chateaux",
-            image: "img/attractions/krivoklat-castle-1.jpg",
-            built: "12th Century",
-            bestTime: "Weekends",
-            season: "Autumn",
-            description: "One of the oldest royal castles, hidden in deep forests. Served as a hunting lodge and prison.",
-            gallery: ["img/Krivoklat/1.jpg", "img/Krivoklat/2.jpg", "img/Krivoklat/3.jpg"]
+        id: 17,
+        title: "Křivoklát Castle",
+        location: "Křivoklát",
+        category: "Castles & Chateaux",
+        image: "img/attractions/krivoklat-castle-1.jpg",
+        built: "12th Century",
+        bestTime: "Weekends",
+        season: "Autumn",
+        description: "One of the oldest royal castles, hidden in deep forests. Served as a hunting lodge and prison.",
+        gallery: ["img/Krivoklat/1.jpg", "img/Krivoklat/2.jpg", "img/Krivoklat/3.jpg"]
         },
         {
-            id: 18,
-            title: "Pernštejn Castle",
-            location: "Nedvědice",
-            category: "Castles & Chateaux",
-            image: "img/attractions/pernstejn-castle-1.jpg",
-            built: "13th Century",
-            bestTime: "Morning",
-            season: "Summer",
-            description: "The 'Marble Castle' is a gothic fortress that was never conquered.",
-            gallery: ["img/Pernstejn/1.jpg", "img/Pernstejn/2.jpg", "img/Pernstejn/3.jpg"]
+        id: 18,
+        title: "Pernštejn Castle",
+        location: "Nedvědice",
+        category: "Castles & Chateaux",
+        image: "img/attractions/pernstejn-castle-1.jpg",
+        built: "13th Century",
+        bestTime: "Morning",
+        season: "Summer",
+        description: "The 'Marble Castle' is a gothic fortress that was never conquered.",
+        gallery: ["img/Pernstejn/1.jpg", "img/Pernstejn/2.jpg", "img/Pernstejn/3.jpg"]
         },
         {
-            id: 19,
-            title: "Bouzov Castle",
-            location: "Bouzov",
-            category: "Castles & Chateaux",
-            image: "img/attractions/bouzov-castle-1.jpg",
-            built: "14th Century",
-            bestTime: "Weekend",
-            season: "Summer",
-            description: "A romantic castle with drawbridges and turrets, belonging to the Teutonic Order.",
-            gallery: ["img/Bouzov/1.jpg", "img/Bouzov/2.jpg", "img/Bouzov/3.jpg"]
+        id: 19,
+        title: "Bouzov Castle",
+        location: "Bouzov",
+        category: "Castles & Chateaux",
+        image: "img/attractions/bouzov-castle-1.jpg",
+        built: "14th Century",
+        bestTime: "Weekend",
+        season: "Summer",
+        description: "A romantic castle with drawbridges and turrets, belonging to the Teutonic Order.",
+        gallery: ["img/Bouzov/1.jpg", "img/Bouzov/2.jpg", "img/Bouzov/3.jpg"]
         },
         {
-            id: 20,
-            title: "Červená Lhota Chateau",
-            location: "Červená Lhota",
-            category: "Castles & Chateaux",
-            image: "img/attractions/cervena-lhota-1.jpg",
-            built: "14th Century",
-            bestTime: "Sunny Day",
-            season: "Summer (Boat)",
-            description: "A unique red Renaissance chateau standing on a rocky island in the middle of a pond.",
-            gallery: ["img/CervenaLhota/1.jpg", "img/CervenaLhota/2.jpg", "img/CervenaLhota/3.jpg"]
+        id: 20,
+        title: "Červená Lhota Chateau",
+        location: "Červená Lhota",
+        category: "Castles & Chateaux",
+        image: "img/attractions/cervena-lhota-1.jpg",
+        built: "14th Century",
+        bestTime: "Sunny Day",
+        season: "Summer (Boat)",
+        description: "A unique red Renaissance chateau standing on a rocky island in the middle of a pond.",
+        gallery: ["img/CervenaLhota/1.jpg", "img/CervenaLhota/2.jpg", "img/CervenaLhota/3.jpg"]
         },
         {
-            id: 21,
-            title: "Loket Castle",
-            location: "Loket",
-            category: "Castles & Chateaux",
-            image: "img/attractions/loket-castle-1.jpg",
-            built: "12th Century",
-            bestTime: "Afternoon",
-            season: "Summer",
-            description: "A massive stone castle perched on a rock, surrounded by the Ohře river. Known for its torture museum.",
-            gallery: ["img/Loket/1.jpg", "img/Loket/2.jpg", "img/Loket/3.jpg"]
+        id: 21,
+        title: "Loket Castle",
+        location: "Loket",
+        category: "Castles & Chateaux",
+        image: "img/attractions/loket-castle-1.jpg",
+        built: "12th Century",
+        bestTime: "Afternoon",
+        season: "Summer",
+        description: "A massive stone castle perched on a rock, surrounded by the Ohře river. Known for its torture museum.",
+        gallery: ["img/Loket/1.jpg", "img/Loket/2.jpg", "img/Loket/3.jpg"]
         },
         {
-            id: 22,
-            title: "Valtice Chateau",
-            location: "Valtice",
-            category: "Castles & Chateaux",
-            image: "img/attractions/valtice-chateau-1.jpg",
-            built: "18th Century",
-            bestTime: "Evening",
-            season: "Autumn (Wine)",
-            description: "The baroque residence of the Liechtenstein family and the capital of Czech wine country.",
-            gallery: ["img/Valtice/1.jpg", "img/Valtice/2.jpg", "img/Valtice/3.jpg"]
+        id: 22,
+        title: "Valtice Chateau",
+        location: "Valtice",
+        category: "Castles & Chateaux",
+        image: "img/attractions/valtice-chateau-1.jpg",
+        built: "18th Century",
+        bestTime: "Evening",
+        season: "Autumn (Wine)",
+        description: "The baroque residence of the Liechtenstein family and the capital of Czech wine country.",
+        gallery: ["img/Valtice/1.jpg", "img/Valtice/2.jpg", "img/Valtice/3.jpg"]
         },
         {
-            id: 23,
-            title: "Kroměříž Palace",
-            location: "Kroměříž",
-            category: "Castles & Chateaux",
-            image: "img/attractions/kromeriz-palace-1.jpg",
-            built: "1497",
-            bestTime: "Morning",
-            season: "Summer (Gardens)",
-            description: "A UNESCO site famous for its Pleasure Gardens and Archbishop's Palace.",
-            gallery: ["img/Kromeriz/1.jpg", "img/Kromeriz/2.jpg", "img/Kromeriz/3.jpg"]
+        id: 23,
+        title: "Kroměříž Palace",
+        location: "Kroměříž",
+        category: "Castles & Chateaux",
+        image: "img/attractions/kromeriz-palace-1.jpg",
+        built: "1497",
+        bestTime: "Morning",
+        season: "Summer (Gardens)",
+        description: "A UNESCO site famous for its Pleasure Gardens and Archbishop's Palace.",
+        gallery: ["img/Kromeriz/1.jpg", "img/Kromeriz/2.jpg", "img/Kromeriz/3.jpg"]
         },
         {
-            id: 24,
-            title: "Trosky Castle",
-            location: "Bohemian Paradise",
-            category: "Castles & Chateaux",
-            image: "img/attractions/trosky-castle-1.jpg",
-            built: "14th Century",
-            bestTime: "Sunset",
-            season: "Summer",
-            description: "Iconic ruins built on two volcanic plugs, providing amazing views of Bohemian Paradise.",
-            gallery: ["img/Trosky/1.jpg", "img/Trosky/2.jpg", "img/Trosky/3.jpg"]
+        id: 24,
+        title: "Trosky Castle",
+        location: "Bohemian Paradise",
+        category: "Castles & Chateaux",
+        image: "img/attractions/trosky-castle-1.jpg",
+        built: "14th Century",
+        bestTime: "Sunset",
+        season: "Summer",
+        description: "Iconic ruins built on two volcanic plugs, providing amazing views of Bohemian Paradise.",
+        gallery: ["img/Trosky/1.jpg", "img/Trosky/2.jpg", "img/Trosky/3.jpg"]
         },
         {
-            id: 25,
-            title: "Litomyšl Castle",
-            location: "Litomyšl",
-            category: "Castles & Chateaux",
-            image: "img/attractions/litomysl-castle-1.jpg",
-            built: "1568",
-            bestTime: "Midday",
-            season: "June",
-            description: "A UNESCO Renaissance castle covered in sgraffito art, birthplace of composer Smetana.",
-            gallery: ["img/Litomysl/1.jpg", "img/Litomysl/2.jpg", "img/Litomysl/3.jpg"]
+        id: 25,
+        title: "Litomyšl Castle",
+        location: "Litomyšl",
+        category: "Castles & Chateaux",
+        image: "img/attractions/litomysl-castle-1.jpg",
+        built: "1568",
+        bestTime: "Midday",
+        season: "June",
+        description: "A UNESCO Renaissance castle covered in sgraffito art, birthplace of composer Smetana.",
+        gallery: ["img/Litomysl/1.jpg", "img/Litomysl/2.jpg", "img/Litomysl/3.jpg"]
         },
         {
-            id: 26,
-            title: "Český Krumlov",
-            location: "South Bohemia",
-            category: "Historic Towns & Squares",
-            image: "img/attractions/cesky-krumlov-1.jpg",
-            built: "13th Century",
-            bestTime: "Evening",
-            season: "Spring/Autumn",
-            description: "A UNESCO gem with a preserved medieval center and a massive castle above the river.",
-            gallery: ["img/Krumlov/1.jpg", "img/Krumlov/2.jpg", "img/Krumlov/3.jpg"]
+        id: 26,
+        title: "Český Krumlov",
+        location: "South Bohemia",
+        category: "Historic Towns & Squares",
+        image: "img/attractions/cesky-krumlov-1.jpg",
+        built: "13th Century",
+        bestTime: "Evening",
+        season: "Spring/Autumn",
+        description: "A UNESCO gem with a preserved medieval center and a massive castle above the river.",
+        gallery: ["img/Krumlov/1.jpg", "img/Krumlov/2.jpg", "img/Krumlov/3.jpg"]
         },
         {
-            id: 27,
-            title: "Kutná Hora",
-            location: "Central Bohemia",
-            category: "Historic Towns & Squares",
-            image: "img/attractions/kutna-hora-1.jpg",
-            built: "12th Century",
-            bestTime: "Morning",
-            season: "All year round",
-            description: "Once a silver mining hub, home to St. Barbara's Church and the Sedlec Ossuary.",
-            gallery: ["img/KutnaHora/1.jpg", "img/KutnaHora/2.jpg", "img/KutnaHora/3.jpg"]
+        id: 27,
+        title: "Kutná Hora",
+        location: "Central Bohemia",
+        category: "Historic Towns & Squares",
+        image: "img/attractions/kutna-hora-1.jpg",
+        built: "12th Century",
+        bestTime: "Morning",
+        season: "All year round",
+        description: "Once a silver mining hub, home to St. Barbara's Church and the Sedlec Ossuary.",
+        gallery: ["img/KutnaHora/1.jpg", "img/KutnaHora/2.jpg", "img/KutnaHora/3.jpg"]
         },
         {
-            id: 28,
-            title: "Karlovy Vary",
-            location: "West Bohemia",
-            category: "Historic Towns & Squares",
-            image: "img/attractions/karlovy-vary-1.jpg",
-            built: "1370",
-            bestTime: "Morning",
-            season: "July (Film Fest)",
-            description: "Famous spa town with hot springs, colonnades, and colorful architecture.",
-            gallery: ["img/KarlovyVary/1.jpg", "img/KarlovyVary/2.jpg", "img/KarlovyVary/3.jpg"]
+        id: 28,
+        title: "Karlovy Vary",
+        location: "West Bohemia",
+        category: "Historic Towns & Squares",
+        image: "img/attractions/karlovy-vary-1.jpg",
+        built: "1370",
+        bestTime: "Morning",
+        season: "July (Film Fest)",
+        description: "Famous spa town with hot springs, colonnades, and colorful architecture.",
+        gallery: ["img/KarlovyVary/1.jpg", "img/KarlovyVary/2.jpg", "img/KarlovyVary/3.jpg"]
         },
         {
-            id: 29,
-            title: "Telč",
-            location: "Vysočina",
-            category: "Historic Towns & Squares",
-            image: "img/attractions/telc-1.jpg",
-            built: "13th Century",
-            bestTime: "Afternoon",
-            season: "Summer",
-            description: "A UNESCO town square lined with pastel Renaissance houses and ponds.",
-            gallery: ["img/Telc/1.jpg", "img/Telc/2.jpg", "img/Telc/3.jpg"]
+        id: 29,
+        title: "Telč",
+        location: "Vysočina",
+        category: "Historic Towns & Squares",
+        image: "img/attractions/telc-1.jpg",
+        built: "13th Century",
+        bestTime: "Afternoon",
+        season: "Summer",
+        description: "A UNESCO town square lined with pastel Renaissance houses and ponds.",
+        gallery: ["img/Telc/1.jpg", "img/Telc/2.jpg", "img/Telc/3.jpg"]
         },
         {
-            id: 30,
-            title: "Olomouc",
-            location: "Moravia",
-            category: "Historic Towns & Squares",
-            image: "img/attractions/olomouc-1.jpg",
-            built: "10th Century",
-            bestTime: "Morning",
-            season: "Spring",
-            description: "Historical pearl of Moravia with the Holy Trinity Column and astronomical clock.",
-            gallery: ["img/Olomouc/1.jpg", "img/Olomouc/2.jpg", "img/Olomouc/3.jpg"]
+        id: 30,
+        title: "Olomouc",
+        location: "Moravia",
+        category: "Historic Towns & Squares",
+        image: "img/attractions/olomouc-1.jpg",
+        built: "10th Century",
+        bestTime: "Morning",
+        season: "Spring",
+        description: "Historical pearl of Moravia with the Holy Trinity Column and astronomical clock.",
+        gallery: ["img/Olomouc/1.jpg", "img/Olomouc/2.jpg", "img/Olomouc/3.jpg"]
         },
         {
-            id: 31,
-            title: "Brno",
-            location: "South Moravia",
-            category: "Historic Towns & Squares",
-            image: "img/attractions/brno-1.jpg",
-            built: "11th Century",
-            bestTime: "Evening",
-            season: "All year round",
-            description: "Czechia's second city, known for modernist architecture and lively nightlife.",
-            gallery: ["img/Brno/1.jpg", "img/Brno/2.jpg", "img/Brno/3.jpg"]
+        id: 31,
+        title: "Brno",
+        location: "South Moravia",
+        category: "Historic Towns & Squares",
+        image: "img/attractions/brno-1.jpg",
+        built: "11th Century",
+        bestTime: "Evening",
+        season: "All year round",
+        description: "Czechia's second city, known for modernist architecture and lively nightlife.",
+        gallery: ["img/Brno/1.jpg", "img/Brno/2.jpg", "img/Brno/3.jpg"]
         },
         {
-            id: 32,
-            title: "Holašovice",
-            location: "South Bohemia",
-            category: "Historic Towns & Squares",
-            image: "img/attractions/holasovice-1.jpg",
-            built: "13th Century",
-            bestTime: "Midday",
-            season: "July",
-            description: "A UNESCO village preserving the unique 'South Bohemian Folk Baroque' style.",
-            gallery: ["img/Holasovice/1.jpg", "img/Holasovice/2.jpg", "img/Holasovice/3.jpg"]
+        id: 32,
+        title: "Holašovice",
+        location: "South Bohemia",
+        category: "Historic Towns & Squares",
+        image: "img/attractions/holasovice-1.jpg",
+        built: "13th Century",
+        bestTime: "Midday",
+        season: "July",
+        description: "A UNESCO village preserving the unique 'South Bohemian Folk Baroque' style.",
+        gallery: ["img/Holasovice/1.jpg", "img/Holasovice/2.jpg", "img/Holasovice/3.jpg"]
         },
         {
-            id: 33,
-            title: "Pilsen (Plzeň)",
-            location: "West Bohemia",
-            category: "Historic Towns & Squares",
-            image: "img/attractions/pilsen-1.jpg",
-            built: "1295",
-            bestTime: "Afternoon",
-            season: "Year-round",
-            description: "Birthplace of Pilsner beer, featuring a huge square and cathedral.",
-            gallery: ["img/Pilsen/1.jpg", "img/Pilsen/2.jpg", "img/Pilsen/3.jpg"]
+        id: 33,
+        title: "Pilsen (Plzeň)",
+        location: "West Bohemia",
+        category: "Historic Towns & Squares",
+        image: "img/attractions/pilsen-1.jpg",
+        built: "1295",
+        bestTime: "Afternoon",
+        season: "Year-round",
+        description: "Birthplace of Pilsner beer, featuring a huge square and cathedral.",
+        gallery: ["img/Pilsen/1.jpg", "img/Pilsen/2.jpg", "img/Pilsen/3.jpg"]
         },
         {
-            id: 34,
-            title: "Mikulov",
-            location: "South Moravia",
-            category: "Historic Towns & Squares",
-            image: "img/attractions/mikulov-1.jpg",
-            built: "12th Century",
-            bestTime: "Sunset",
-            season: "Autumn (Wine)",
-            description: "A scenic wine town dominated by a castle and the Holy Hill.",
-            gallery: ["img/Mikulov/1.jpg", "img/Mikulov/2.jpg", "img/Mikulov/3.jpg"]
+        id: 34,
+        title: "Mikulov",
+        location: "South Moravia",
+        category: "Historic Towns & Squares",
+        image: "img/attractions/mikulov-1.jpg",
+        built: "12th Century",
+        bestTime: "Sunset",
+        season: "Autumn (Wine)",
+        description: "A scenic wine town dominated by a castle and the Holy Hill.",
+        gallery: ["img/Mikulov/1.jpg", "img/Mikulov/2.jpg", "img/Mikulov/3.jpg"]
         },
         {
-            id: 35,
-            title: "Třeboň",
-            location: "South Bohemia",
-            category: "Historic Towns & Squares",
-            image: "img/attractions/trebon-1.jpg",
-            built: "12th Century",
-            bestTime: "Afternoon",
-            season: "Summer (Cycling)",
-            description: "A spa town surrounded by fishponds, famous for carp and renaissance architecture.",
-            gallery: ["img/Trebon/1.jpg", "img/Trebon/2.jpg", "img/Trebon/3.jpg"]
+        id: 35,
+        title: "Třeboň",
+        location: "South Bohemia",
+        category: "Historic Towns & Squares",
+        image: "img/attractions/trebon-1.jpg",
+        built: "12th Century",
+        bestTime: "Afternoon",
+        season: "Summer (Cycling)",
+        description: "A spa town surrounded by fishponds, famous for carp and renaissance architecture.",
+        gallery: ["img/Trebon/1.jpg", "img/Trebon/2.jpg", "img/Trebon/3.jpg"]
         },
         {
-            id: 36,
-            title: "Znojmo",
-            location: "South Moravia",
-            category: "Historic Towns & Squares",
-            image: "img/attractions/znojmo-1.jpg",
-            built: "11th Century",
-            bestTime: "Evening",
-            season: "September",
-            description: "Historic city known for catacombs, rotunda, and wine production.",
-            gallery: ["img/Znojmo/1.jpg", "img/Znojmo/2.jpg", "img/Znojmo/3.jpg"]
+        id: 36,
+        title: "Znojmo",
+        location: "South Moravia",
+        category: "Historic Towns & Squares",
+        image: "img/attractions/znojmo-1.jpg",
+        built: "11th Century",
+        bestTime: "Evening",
+        season: "September",
+        description: "Historic city known for catacombs, rotunda, and wine production.",
+        gallery: ["img/Znojmo/1.jpg", "img/Znojmo/2.jpg", "img/Znojmo/3.jpg"]
         },
         {
-            id: 37,
-            title: "České Budějovice",
-            location: "South Bohemia",
-            category: "Historic Towns & Squares",
-            image: "img/attractions/ceske-budejovice-1.jpg",
-            built: "1265",
-            bestTime: "Midday",
-            season: "Summer",
-            description: "Home of Budweiser beer, featuring one of Europe's largest squares.",
-            gallery: ["img/Budweis/1.jpg", "img/Budweis/2.jpg", "img/Budweis/3.jpg"]
+        id: 37,
+        title: "České Budějovice",
+        location: "South Bohemia",
+        category: "Historic Towns & Squares",
+        image: "img/attractions/ceske-budejovice-1.jpg",
+        built: "1265",
+        bestTime: "Midday",
+        season: "Summer",
+        description: "Home of Budweiser beer, featuring one of Europe's largest squares.",
+        gallery: ["img/Budweis/1.jpg", "img/Budweis/2.jpg", "img/Budweis/3.jpg"]
         },
         {
-            id: 38,
-            title: "Bohemian Switzerland",
-            location: "North Bohemia",
-            category: "Natural Landmarks",
-            image: "img/attractions/bohemian-switzerland-1.jpg",
-            built: "Nature",
-            bestTime: "Morning",
-            season: "Spring/Autumn",
-            description: "National park famous for the Pravčická Gate sandstone arch.",
-            gallery: ["img/BohemianSwitzerland/1.jpg", "img/BohemianSwitzerland/2.jpg", "img/BohemianSwitzerland/3.jpg"]
+        id: 38,
+        title: "Bohemian Switzerland",
+        location: "North Bohemia",
+        category: "Natural Landmarks",
+        image: "img/attractions/bohemian-switzerland-1.jpg",
+        built: "Nature",
+        bestTime: "Morning",
+        season: "Spring/Autumn",
+        description: "National park famous for the Pravčická Gate sandstone arch.",
+        gallery: ["img/BohemianSwitzerland/1.jpg", "img/BohemianSwitzerland/2.jpg", "img/BohemianSwitzerland/3.jpg"]
         },
         {
-            id: 39,
-            title: "Moravian Karst",
-            location: "Moravia",
-            category: "Natural Landmarks",
-            image: "img/attractions/moravian-karst-1.jpg",
-            built: "Nature",
-            bestTime: "Morning",
-            season: "Summer",
-            description: "Cave system with underground rivers and the Macocha Abyss.",
-            gallery: ["img/Karst/1.jpg", "img/Karst/2.jpg", "img/Karst/3.jpg"]
+        id: 39,
+        title: "Moravian Karst",
+        location: "Moravia",
+        category: "Natural Landmarks",
+        image: "img/attractions/moravian-karst-1.jpg",
+        built: "Nature",
+        bestTime: "Morning",
+        season: "Summer",
+        description: "Cave system with underground rivers and the Macocha Abyss.",
+        gallery: ["img/Karst/1.jpg", "img/Karst/2.jpg", "img/Karst/3.jpg"]
         },
         {
-            id: 40,
-            title: "Adršpach-Teplice Rocks",
-            location: "North East Bohemia",
-            category: "Natural Landmarks",
-            image: "img/attractions/adrspach-rocks-1.jpg",
-            built: "Nature",
-            bestTime: "Weekdays",
-            season: "Autumn",
-            description: "A massive 'rock city' of sandstone formations and labyrinths.",
-            gallery: ["img/Adrspach/1.jpg", "img/Adrspach/2.jpg", "img/Adrspach/3.jpg"]
+        id: 40,
+        title: "Adršpach-Teplice Rocks",
+        location: "North East Bohemia",
+        category: "Natural Landmarks",
+        image: "img/attractions/adrspach-rocks-1.jpg",
+        built: "Nature",
+        bestTime: "Weekdays",
+        season: "Autumn",
+        description: "A massive 'rock city' of sandstone formations and labyrinths.",
+        gallery: ["img/Adrspach/1.jpg", "img/Adrspach/2.jpg", "img/Adrspach/3.jpg"]
         },
         {
-            id: 41,
-            title: "Krkonoše National Park",
-            location: "North Bohemia",
-            category: "Natural Landmarks",
-            image: "img/attractions/krkonose-1.jpg",
-            built: "Nature",
-            bestTime: "Day",
-            season: "Winter/Summer",
-            description: "Highest mountains in Czechia, home to Sněžka peak.",
-            gallery: ["img/Krkonose/1.jpg", "img/Krkonose/2.jpg", "img/Krkonose/3.jpg"]
+        id: 41,
+        title: "Krkonoše National Park",
+        location: "North Bohemia",
+        category: "Natural Landmarks",
+        image: "img/attractions/krkonose-1.jpg",
+        built: "Nature",
+        bestTime: "Day",
+        season: "Winter/Summer",
+        description: "Highest mountains in Czechia, home to Sněžka peak.",
+        gallery: ["img/Krkonose/1.jpg", "img/Krkonose/2.jpg", "img/Krkonose/3.jpg"]
         },
         {
-            id: 42,
-            title: "Šumava National Park",
-            location: "South Bohemia",
-            category: "Natural Landmarks",
-            image: "img/attractions/sumava-1.jpg",
-            built: "Nature",
-            bestTime: "Day",
-            season: "Summer",
-            description: "The 'Green Roof of Europe', vast forests and glacial lakes.",
-            gallery: ["img/Sumava/1.jpg", "img/Sumava/2.jpg", "img/Sumava/3.jpg"]
+        id: 42,
+        title: "Šumava National Park",
+        location: "South Bohemia",
+        category: "Natural Landmarks",
+        image: "img/attractions/sumava-1.jpg",
+        built: "Nature",
+        bestTime: "Day",
+        season: "Summer",
+        description: "The 'Green Roof of Europe', vast forests and glacial lakes.",
+        gallery: ["img/Sumava/1.jpg", "img/Sumava/2.jpg", "img/Sumava/3.jpg"]
         },
         {
-            id: 43,
-            title: "Bohemian Paradise",
-            location: "North Bohemia",
-            category: "Natural Landmarks",
-            image: "img/attractions/bohemian-paradise-1.jpg",
-            built: "Nature",
-            bestTime: "Morning",
-            season: "Spring",
-            description: "Fairytale landscape with sandstone rock towns like Prachov Rocks.",
-            gallery: ["img/Paradise/1.jpg", "img/Paradise/2.jpg", "img/Paradise/3.jpg"]
+        id: 43,
+        title: "Bohemian Paradise",
+        location: "North Bohemia",
+        category: "Natural Landmarks",
+        image: "img/attractions/bohemian-paradise-1.jpg",
+        built: "Nature",
+        bestTime: "Morning",
+        season: "Spring",
+        description: "Fairytale landscape with sandstone rock towns like Prachov Rocks.",
+        gallery: ["img/Paradise/1.jpg", "img/Paradise/2.jpg", "img/Paradise/3.jpg"]
         },
         {
-            id: 44,
-            title: "Sedlec Ossuary",
-            location: "Kutná Hora",
-            category: "Religious Sites",
-            image: "img/attractions/sedlec-ossuary-1.jpg",
-            built: "1400",
-            bestTime: "Morning",
-            season: "All year round",
-            description: "The 'Bone Church', decorated with bones of 40,000 people.",
-            gallery: ["img/Sedlec/1.jpg", "img/Sedlec/2.jpg", "img/Sedlec/3.jpg"]
+        id: 44,
+        title: "Sedlec Ossuary",
+        location: "Kutná Hora",
+        category: "Religious Sites",
+        image: "img/attractions/sedlec-ossuary-1.jpg",
+        built: "1400",
+        bestTime: "Morning",
+        season: "All year round",
+        description: "The 'Bone Church', decorated with bones of 40,000 people.",
+        gallery: ["img/Sedlec/1.jpg", "img/Sedlec/2.jpg", "img/Sedlec/3.jpg"]
         },
         {
-            id: 45,
-            title: "St. Barbara's Church",
-            location: "Kutná Hora",
-            category: "Religious Sites",
-            image: "img/attractions/st-barbaras-church-1.jpg",
-            built: "1388",
-            bestTime: "Afternoon",
-            season: "All year round",
-            description: "Magnificent Gothic cathedral dedicated to miners.",
-            gallery: ["img/Barbara/1.jpg", "img/Barbara/2.jpg", "img/Barbara/3.jpg"]
+        id: 45,
+        title: "St. Barbara's Church",
+        location: "Kutná Hora",
+        category: "Religious Sites",
+        image: "img/attractions/st-barbaras-church-1.jpg",
+        built: "1388",
+        bestTime: "Afternoon",
+        season: "All year round",
+        description: "Magnificent Gothic cathedral dedicated to miners.",
+        gallery: ["img/Barbara/1.jpg", "img/Barbara/2.jpg", "img/Barbara/3.jpg"]
         },
         {
-            id: 46,
-            title: "Pilgrimage Church of St. John of Nepomuk",
-            location: "Zelená hora",
-            category: "Religious Sites",
-            image: "img/attractions/zelena-hora-1.jpg",
-            built: "1719",
-            bestTime: "Sunny",
-            season: "Summer",
-            description: "UNESCO pilgrimage church shaped like a star by Santini.",
-            gallery: ["img/ZelenaHora/1.jpg", "img/ZelenaHora/2.jpg", "img/ZelenaHora/3.jpg"]
+        id: 46,
+        title: "Pilgrimage Church of St. John of Nepomuk",
+        location: "Zelená hora",
+        category: "Religious Sites",
+        image: "img/attractions/zelena-hora-1.jpg",
+        built: "1719",
+        bestTime: "Sunny",
+        season: "Summer",
+        description: "UNESCO pilgrimage church shaped like a star by Santini.",
+        gallery: ["img/ZelenaHora/1.jpg", "img/ZelenaHora/2.jpg", "img/ZelenaHora/3.jpg"]
         },
         {
-            id: 47,
-            title: "Terezín Memorial",
-            location: "Terezín",
-            category: "Historic Towns & Squares",
-            image: "img/attractions/terezin-memorial-1.jpg",
-            built: "1780",
-            bestTime: "Morning",
-            season: "Spring",
-            description: "Fortress used as a Nazi camp, now a Holocaust memorial.",
-            gallery: ["img/Terezin/1.jpg", "img/Terezin/2.jpg", "img/Terezin/3.jpg"]
+        id: 47,
+        title: "Terezín Memorial",
+        location: "Terezín",
+        category: "Historic Towns & Squares",
+        image: "img/attractions/terezin-memorial-1.jpg",
+        built: "1780",
+        bestTime: "Morning",
+        season: "Spring",
+        description: "Fortress used as a Nazi camp, now a Holocaust memorial.",
+        gallery: ["img/Terezin/1.jpg", "img/Terezin/2.jpg", "img/Terezin/3.jpg"]
         },
         {
-            id: 48,
-            title: "Villa Tugendhat",
-            location: "Brno",
-            category: "Historic Towns & Squares",
-            image: "img/attractions/villa-tugendhat-1.jpg",
-            built: "1930",
-            bestTime: "Book ahead",
-            season: "All year round",
-            description: "UNESCO functionalist masterpiece by Mies van der Rohe.",
-            gallery: ["img/Tugendhat/1.jpg", "img/Tugendhat/2.jpg", "img/Tugendhat/3.jpg"]
+        id: 48,
+        title: "Villa Tugendhat",
+        location: "Brno",
+        category: "Historic Towns & Squares",
+        image: "img/attractions/villa-tugendhat-1.jpg",
+        built: "1930",
+        bestTime: "Book ahead",
+        season: "All year round",
+        description: "UNESCO functionalist masterpiece by Mies van der Rohe.",
+        gallery: ["img/Tugendhat/1.jpg", "img/Tugendhat/2.jpg", "img/Tugendhat/3.jpg"]
         },
         {
-            id: 49,
-            title: "Holy Trinity Column",
-            location: "Olomouc",
-            category: "Religious Sites",
-            image: "img/attractions/holy-trinity-column-1.jpg",
-            built: "1716",
-            bestTime: "Anytime",
-            season: "All year round",
-            description: "Largest Baroque column in Central Europe, UNESCO listed.",
-            gallery: ["img/Trinity/1.jpg", "img/Trinity/2.jpg", "img/Trinity/3.jpg"]
+        id: 49,
+        title: "Holy Trinity Column",
+        location: "Olomouc",
+        category: "Religious Sites",
+        image: "img/attractions/holy-trinity-column-1.jpg",
+        built: "1716",
+        bestTime: "Anytime",
+        season: "All year round",
+        description: "Largest Baroque column in Central Europe, UNESCO listed.",
+        gallery: ["img/Trinity/1.jpg", "img/Trinity/2.jpg", "img/Trinity/3.jpg"]
         },
         {
-            id: 50,
-            title: "Ještěd Tower",
-            location: "Liberec",
-            category: "Historic Towns & Squares",
-            image: "img/attractions/jested-tower-1.jpg",
-            built: "1973",
-            bestTime: "Sunset",
-            season: "Winter/Summer",
-            description: "Futuristic hotel and TV tower atop a mountain.",
-            gallery: ["img/Jested/1.jpg", "img/Jested/2.jpg", "img/Jested/3.jpg"]
+        id: 50,
+        title: "Ještěd Tower",
+        location: "Liberec",
+        category: "Historic Towns & Squares",
+        image: "img/attractions/jested-tower-1.jpg",
+        built: "1973",
+        bestTime: "Sunset",
+        season: "Winter/Summer",
+        description: "Futuristic hotel and TV tower atop a mountain.",
+        gallery: ["img/Jested/1.jpg", "img/Jested/2.jpg", "img/Jested/3.jpg"]
         }
-    ];
+        ];
 
         // 2. ЛОГИКА ЗАГРУЗКИ СТРАНИЦЫ
         const params = new URLSearchParams(window.location.search);
         const currentId = parseInt(params.get('id'));
-        const item = EXPLORE_DATA.find(place => place.id === currentId);
 
-        // Переменные галереи
-        let currentGallery = [];
-        let slideIndex = 0;
-        const modal = document.getElementById('gallery-modal');
+        // 3. ИЩЕМ ОБЪЕКТ
+        // ВАЖНО: Если ты используешь сокращенный массив выше, ID > 6 не найдутся.
+        // Обязательно используй полный массив данных.
+        // Для страховки я добавлю заглушку, если ID не найден в массиве (например, 7-50),
+        // чтобы код не падал, пока ты не вставишь полные данные.
+        let item = EXPLORE_DATA.find(place => place.id === currentId);
 
+        // Если элемента нет в этом коротком списке (например ID 20), создадим фейковый, чтобы ты мог проверить верстку
+        if (!item && currentId) {
+        item = {
+        id: currentId,
+        title: "Landmark #" + currentId,
+        location: "Czech Republic",
+        category: "General",
+        image: "img/attractions/charles-bridge-1.jpg", // Заглушка
+        built: "Unknown",
+        bestTime: "Anytime",
+        season: "Summer",
+        description: "Description for this item needs the full data array."
+        };
+        }
+
+
+        // ПЕРЕМЕННЫЕ ДЛЯ ГАЛЕРЕИ
+        let currentGalleryIndex = 0;
+        let currentGalleryImages = [];
+
+        // 4. ЗАПОЛНЯЕМ СТРАНИЦУ
         if (item) {
-        // Заполняем страницу
-        const mainImageEl = document.getElementById('detail-image');
-        mainImageEl.src = item.image;
+        document.getElementById('detail-image').src = item.image;
         document.getElementById('detail-title').textContent = item.title;
         document.getElementById('detail-location').textContent = item.location;
         document.getElementById('detail-category').textContent = item.category;
-        document.getElementById('detail-built').textContent = item.built || "-";
-        document.getElementById('detail-time').textContent = item.bestTime || "-";
-        document.getElementById('detail-season').textContent = item.season || "-";
+
+        document.getElementById('detail-built').textContent = item.built || "N/A";
+        document.getElementById('detail-time').textContent = item.bestTime || "N/A";
+        document.getElementById('detail-season').textContent = item.season || "N/A";
         document.getElementById('detail-desc').textContent = item.description;
-        document.getElementById('modal-caption-text').textContent = item.title;
 
-        document.title = item.title + " - Details";
+        document.title = item.title + " - Explore Czech Republic";
 
-        // Настраиваем галерею
+        // ПОДГОТОВКА ГАЛЕРЕИ
+        // Если в данных есть массив gallery, берем его. Если нет - создаем массив из одной главной картинки.
         if (item.gallery && item.gallery.length > 0) {
-        currentGallery = item.gallery;
+        currentGalleryImages = item.gallery;
         } else {
-        currentGallery = [item.image]; // Если нет галереи, показываем главное фото
+        // Если доп фото нет, просто показываем главное фото в галерее
+        currentGalleryImages = [item.image];
+        // Трюк: продублируем картинку 3 раза, чтобы ты мог покликать кнопку Next
+        // currentGalleryImages = [item.image, item.image, item.image];
         }
-
-        // Клик по фото -> Открыть галерею
-        mainImageEl.onclick = function() {
-        openModal();
-        slideIndex = 0;
-        updateCarousel();
-        };
         } else {
         document.querySelector('.detail-info-box').innerHTML = "<h1>Not Found</h1>";
         document.getElementById('detail-image').style.display = 'none';
+        document.getElementById('open-gallery-btn').style.display = 'none';
         }
 
-        // 3. ЛОГИКА ГАЛЕРЕИ (КАРУСЕЛЬ)
-        function openModal() {
-        modal.style.display = "flex";
+        // ================= ЛОГИКА ГАЛЕРЕИ (MODAL) =================
+
+        const modal = document.getElementById("myModal");
+        const modalImg = document.getElementById("img01");
+        const btnOpen = document.getElementById("open-gallery-btn");
+        const spanClose = document.getElementsByClassName("close-modal")[0];
+        const btnNext = document.getElementById("next-photo-btn");
+
+        // Открыть модальное окно
+        btnOpen.onclick = function() {
+        modal.style.display = "block";
+        currentGalleryIndex = 0;
+        modalImg.src = currentGalleryImages[currentGalleryIndex];
         }
 
-        document.querySelector('.close-modal').onclick = function() {
+        // Закрыть (на крестик)
+        spanClose.onclick = function() {
         modal.style.display = "none";
-        };
-
-        function changeSlide(n) {
-        slideIndex += n;
-        if (slideIndex >= currentGallery.length) slideIndex = 0;
-        if (slideIndex < 0) slideIndex = currentGallery.length - 1;
-        updateCarousel();
         }
 
-        function updateCarousel() {
-        let prevIndex = slideIndex - 1;
-        if (prevIndex < 0) prevIndex = currentGallery.length - 1;
-
-        let nextIndex = slideIndex + 1;
-        if (nextIndex >= currentGallery.length) nextIndex = 0;
-
-        const imgPrev = document.getElementById('img-prev');
-        const imgMain = document.getElementById('img-current');
-        const imgNext = document.getElementById('img-next');
-
-        if (currentGallery.length > 0) {
-        imgMain.src = currentGallery[slideIndex];
-
-        if (currentGallery.length > 1) {
-        imgPrev.src = currentGallery[prevIndex];
-        imgNext.src = currentGallery[nextIndex];
-        imgPrev.style.display = "block";
-        imgNext.style.display = "block";
-        } else {
-        imgPrev.style.display = "none";
-        imgNext.style.display = "none";
-        }
-
-        document.getElementById('current-slide').textContent = slideIndex + 1;
-        document.getElementById('total-slides').textContent = currentGallery.length;
+        // Закрыть (клик вне картинки)
+        modal.onclick = function(event) {
+        if (event.target === modal) {
+        modal.style.display = "none";
         }
         }
 
-        // Клавиши
-        document.addEventListener('keydown', function(e) {
-        if (modal.style.display === "flex") {
-        if (e.key === "Escape") modal.style.display = "none";
-        if (e.key === "ArrowLeft") changeSlide(-1);
-        if (e.key === "ArrowRight") changeSlide(1);
+        // Кнопка NEXT
+        btnNext.onclick = function(event) {
+        // Остановить всплытие, чтобы не закрылось окно при клике на кнопку
+        event.stopPropagation();
+
+        currentGalleryIndex++;
+        // Если дошли до конца, возвращаемся в начало
+        if (currentGalleryIndex >= currentGalleryImages.length) {
+        currentGalleryIndex = 0;
         }
-        });
+        modalImg.src = currentGalleryImages[currentGalleryIndex];
+        }
+
     </script>
 
 </body>
