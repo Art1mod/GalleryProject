@@ -1,97 +1,103 @@
-/* Apply to the whole page to remove default scroll and margin */
+/* =========================================================
+   1. GLOBAL RESET & VIEWPORT CONFIGURATION
+   ========================================================= */
 html, body {
     margin: 0;
     padding: 0;
     height: 100%;
-    overflow: hidden; /* Hide the default scrollbar */
+    /* Hide the default browser scrollbar to rely on the custom container */
+    overflow: hidden; 
 }
 
-/* The main container for the scrollable sections */
+/* =========================================================
+   2. SCROLL SNAP LOGIC (Main Wrapper)
+   ========================================================= */
 .scroll-container {
-    height: 100vh; /* Use 100% of the viewport height */
+    height: 100vh; /* Occupy full viewport height */
     overflow-y: scroll; /* Enable vertical scrolling */
-    scroll-snap-type: y mandatory; /* Enable scroll snapping */
-    scroll-behavior: smooth; /* Make the snaps smooth */
-    
+    scroll-snap-type: y mandatory; /* Enforce snapping to section start points */
+    scroll-behavior: smooth; /* Smooth transition between sections */
 }
 
-/* Common style for all full-screen sections */
+/* =========================================================
+   3. FULL-SCREEN SECTION LAYOUT
+   ========================================================= */
 .page-section {
-    height: 100vh; /* Each section fills the viewport */
-    scroll-snap-align: start; /* Snap the top of the section to the top of the container */
-    display: flex; /* Helps center content if needed */
+    height: 100vh; /* Each section is exactly one screen tall */
+    scroll-snap-align: start; /* Snap top of section to top of viewport */
+    display: flex;
     flex-direction: column;
-    justify-content: center; /* Center content vertically (optional) */
-    align-items: center; /* Center content horizontally (optional) */
-    
+    justify-content: center; /* Center content vertically */
+    align-items: center; /* Center content horizontally */
 }
 
-/* Example styling for the two sections */
+/* Visual themes for sections */
 .main-section {
-    background-color: #f0f0f0; /* Light background for main page */
+    background-color: #f0f0f0; 
+    /* Padding adjustment to prevent content from hiding behind fixed header */
+    padding-top: 0px; 
 }
 
 .menu-section {
-    background-color: #f0f0f0; /* Darker background for menu */
+    background-color: #f0f0f0; 
     color: white;
 }
 
-/* Ensure the header is fixed and stays on top */
+/* =========================================================
+   4. FIXED HEADER
+   ========================================================= */
 .site-header {
     position: fixed;
     top: 0;
     width: 100%;
-    z-index: 100; /* Make sure it's above the scrollable content */
-    background-color: white; /* Or whatever color your header is */
+    z-index: 100; /* High z-index ensures it stays above scrolling content */
+    background-color: white; 
 }
 
-/* Adjust main content to not be hidden by the fixed header */
-.main-section {
-    padding-top: 0px; /* Adjust based on your header's height */
-}
-/* Убедись, что это есть в CSS */
-/* 1. Настраиваем сам сайдбар, чтобы текст не прятался за кнопкой */
-/* 1. Настройки черного меню */
-/* 1. ГЛАВНЫЙ КОНТЕЙНЕР (Родитель) */
-/* Делаем его "якорем" (relative), чтобы кнопка знала, от чего отсчитывать координаты */
+/* =========================================================
+   5. GALLERY & SIDEBAR LAYOUT
+   ========================================================= */
 
-/* 2. ЧЕРНОЕ МЕНЮ (Сайдбар) */
-/* 1. ГЛАВНЫЙ КОНТЕЙНЕР */
+/* Main Flex Container (Parent) */
 .gallery-container {
     display: flex;
-    height: 100%; /* На всю высоту */
-    overflow: hidden; /* Скрываем внешние скроллы */
-    position: relative;
+    height: 100%; /* Fill the parent section */
+    overflow: hidden; /* Prevent double scrollbars on the body */
+    position: relative; /* Establishes positioning context for children */
 }
-/* ЧЕРНОЕ МЕНЮ СЛЕВА */
+
+/* Sidebar Configuration (Black Menu) */
 .filter-sidebar {
-    /* ГЛАВНАЯ ПРАВКА:
-       Высота = 100% экрана МИНУС высота твоей шапки (около 80px).
-       Теперь низ меню заканчивается ровно у низа монитора. */
+    /* CRITICAL HEIGHT CALCULATION:
+       Set height to 100% of viewport MINUS the header height (~80px).
+       This ensures the bottom of the sidebar aligns perfectly with the bottom of the screen.
+    */
     height: calc(100vh - 80px); 
     
-    /* Скролл внутри, если контент не влезает */
+    /* Enable internal scrolling if the list of filters is too long */
     overflow-y: auto !important; 
     
-    /* Стандартные настройки */
+    /* Layout dimensions */
     width: 300px;
     min-width: 300px;
     background-color: #333;
     color: white;
     padding: 20px;
     
-    /* Небольшой отступ в самом низу, чтобы кнопка не прилипала к рамке окна */
+    /* Bottom padding ensures the button doesn't touch the window edge */
     padding-bottom: 40px; 
     box-sizing: border-box;
 }
 
-/* СИНЯЯ КНОПКА */
+/* Apply Button Styling */
 .apply-btn {
-    /* СБРАСЫВАЕМ ВСЕ "ПЛАВАЮЩИЕ" ЭФФЕКТЫ.
-       Кнопка становится обычным блоком в конце списка. */
+    /* RESET POSITIONING:
+       'static' ensures the button acts as a normal block element 
+       at the end of the list, rather than floating over content.
+    */
     position: static !important; 
     
-    /* Просто отступ сверху от последнего города */
+    /* Spacing from the last filter item */
     margin-top: 20px; 
     
     width: 100%;

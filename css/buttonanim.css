@@ -1,3 +1,6 @@
+/* =========================================================
+   1. SHAKE BUTTON ANIMATION
+   ========================================================= */
 .shake-btn {
     display: inline-block;
     padding: 15px 35px;
@@ -8,14 +11,15 @@
     color: black;
     text-decoration: none;
     cursor: pointer;
-    transition: transform 0.2s ease; /* плавный выход из анимации */
+    transition: transform 0.2s ease; /* Smooth return to rest state */
 }
 
-/* Анимация включается только при наведении */
+/* Trigger animation only on hover */
 .shake-btn:hover {
     animation: shake 0.8s infinite alternate ease-in-out;
 }
 
+/* Keyframes: Combines rotation and translation for a "wiggle" effect */
 @keyframes shake {
     0% { transform: rotate(-3deg) translateX(0); }
     25% { transform: rotate(3deg) translateX(3px); }
@@ -23,51 +27,61 @@
     75% { transform: rotate(2deg) translateX(2px); }
     100% { transform: rotate(0deg) translateX(0); }
 }
- /* 1. Анимация движения градиента (работает постоянно) */
+
+/* =========================================================
+   2. LOGO ANIMATION (Gradient Reveal)
+   ========================================================= */
+
+/* 1. Define the continuous movement of the background gradient */
 @keyframes czech-flag-move {
   0% { background-position: 0% 50%; }
   100% { background-position: 100% 50%; }
 }
 
-/* 2. Базовые настройки для всех слов в логотипе */
+/* 2. Base settings for all logo text spans */
 .nav-brand span {
-  /* --- ПОДГОТОВКА ФОНА --- */
-  /* Градиент загружается сразу, но спрятан за цветом текста */
+  /* --- BACKGROUND SETUP --- */
+  /* The gradient (Czech flag colors) is defined here.
+     It sits in the background layer, waiting to be revealed. */
   background: linear-gradient(90deg, 
     #11457E 0%, 
     #FFFFFF 35%, 
     #D7141A 70%, 
     #11457E 100%
   );
-  background-size: 200% auto;
+  background-size: 200% auto; /* Expanded size to allow movement */
   
-  /* Обрезаем фон по форме букв */
+  /* Clip the background to the shape of the letters */
   -webkit-background-clip: text;
   background-clip: text;
   
-  /* Анимация крутится всегда, чтобы не было рывка при старте */
+  /* The animation runs constantly in the background. 
+     This prevents a visual "jump" when the user starts hovering. */
   animation: czech-flag-move 3s linear infinite;
 
-  /* --- ПЛАВНОСТЬ --- */
-  /* Самое важное: мы анимируем изменение цвета и тени */
+  /* --- TRANSITION LOGIC --- */
+  /* We animate the change in color opacity and shadow intensity. */
   transition: color 0.8s ease, text-shadow 0.8s ease;
   
-  /* Примечание: Изначально цвет текста берется из твоих классов 
-     (.word-gallery, .word-project...), и так как он непрозрачный, 
-     он перекрывает наш градиент. */
+  /* NOTE: 
+     By default, the text color is set by your specific classes 
+     (.word-gallery, .word-project, etc.). Since that color is opaque (solid),
+     it completely hides the moving gradient background we defined above. */
 }
 
-/* 3. Что происходит при наведении */
+/* 3. Hover State Interaction */
 .nav-brand:hover span {
-  /* Мы делаем сам текст прозрачным, и сквозь него начинает быть виден движущийся фон */
+  /* MAGIC MOMENT: 
+     We set the text color to transparent. This "erases" the solid top layer,
+     revealing the moving gradient background underneath. */
   color: transparent !important; 
   
-  /* Добавляем легкую тень для читаемости (особенно белого цвета) */
+  /* Add a subtle shadow to ensure legibility (especially for white segments) */
   text-shadow: 0px 2px 4px rgba(0,0,0, 0.15);
 }
 
-/* 4. Исправление для центрального слова CZECH (если у него была обводка) */
+/* 4. Fix for the central word "CZECH" (if it has a stroke/outline) */
 .word-project {
-  /* Убедимся, что при плавном переходе обводка (если она есть) тоже ведет себя красиво */
+  /* Ensure that if a text-stroke is present, it also transitions smoothly */
   transition: -webkit-text-stroke 0.8s ease;
 }

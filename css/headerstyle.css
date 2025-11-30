@@ -1,13 +1,17 @@
+/* =========================================================
+   1. GLOBAL TYPOGRAPHY & BODY STYLES
+   ========================================================= */
 body {
     background: #f2f2f2;
     padding: 20px;
     margin: 0;
+    /* System font stack for optimal performance on all OS */
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
-    -webkit-font-smoothing: antialiased;
+    -webkit-font-smoothing: antialiased; /* Smoother text on macOS */
     -moz-osx-font-smoothing: grayscale;
 }
 
-/* A box to test styling */
+/* Utility class for testing layout boundaries (can be removed later) */
 .box {
     width: 200px;
     padding: 20px;
@@ -17,22 +21,56 @@ body {
     text-align: center;
 }
 
+/* =========================================================
+   2. HEADER CONTAINER
+   ========================================================= */
 .site-header {
     background-color: #e0e0e0;
     border-bottom: 1px solid #e0e0e0;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.336);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.336); /* Subtle shadow for depth */
     padding: 15px 0;
 }
 
 .navbar-container {
-    max-width: 1200px;
-    margin: 0 auto;
+    max-width: 1200px; /* Limits width on large screens */
+    margin: 0 auto; /* Centers the container */
     padding: 0 20px;
-    display: flex;
+    display: flex; /* Flexbox for aligning Logo and Menu */
     justify-content: space-between;
     align-items: center;
 }
 
+/* =========================================================
+   3. NAVIGATION MENU
+   ========================================================= */
+.nav-menu {
+    list-style: none; /* Removes bullet points */
+    margin: 0;
+    padding: 0;
+    display: flex; /* Horizontal list */
+}
+
+.nav-menu li {
+    margin-left: 20px; /* Spacing between menu items */
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 600;
+    font-size: 16px;
+    padding: 8px 12px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease; /* Smooth hover transition */
+}
+
+.nav-menu a:hover {
+    background-color: #f4f4f4; /* Light gray background on hover */
+}
+
+/* =========================================================
+   4. BRANDING & LOGO STYLES
+   ========================================================= */
 .nav-brand {
     font-size: 40px;
     font-weight: 700;
@@ -42,49 +80,26 @@ body {
     align-items: center;
 }
 
-.nav-menu {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-}
-
-    .nav-menu li {
-        margin-left: 20px;
-    }
-
-    .nav-menu a {
-        text-decoration: none;
-        color: #333;
-        font-weight: 600;
-        font-size: 16px;
-        padding: 8px 12px;
-        border-radius: 5px;
-        transition: background-color 0.3s ease;
-    }
-
-        .nav-menu a:hover {
-            background-color: #f4f4f4;
-        }
-
 .nav-brand span {
     text-decoration: none;
     margin-right: 7px;
+    /* Adds a thin black outline to text for better contrast */
     -webkit-text-stroke: 1px #000000b6;
 }
 
-    .nav-brand span:last-child {
-        margin-right: 0;
-    }
+.nav-brand span:last-child {
+    margin-right: 0;
+}
 
+/* Specific colors for the "Czech Flag" theme */
 .word-gallery {
-    color: #0060ff
+    color: #0060ff; /* Blue */
 }
 
 .word-project {
-    color: #ffffff;
+    color: #ffffff; /* White */
 }
 
 .word-web {
-    color: #fd4646;
+    color: #fd4646; /* Red */
 }

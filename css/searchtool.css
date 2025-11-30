@@ -1,28 +1,33 @@
-/* Ensure main content is below the fixed header */
+/* =========================================================
+   1. MAIN LAYOUT CONTAINER
+   ========================================================= */
 .gallery-container {
-    display: flex;
-    padding-top: 80px;  
-    min-height: calc(100vh - 80px); 
+    display: flex; /* Establishes a side-by-side layout (Sidebar + Feed) */
+    padding-top: 80px; /* Offset for the fixed header */
+    min-height: calc(100vh - 80px); /* Full height minus the header */
     max-width: 1200px;
     width: 1200px;
     background-color: #f4f4f4;
 }
 
-/* --- Filter Sidebar Styles --- */
+/* =========================================================
+   2. SIDEBAR STYLES (FILTERS)
+   ========================================================= */
 .filter-sidebar {
     width: 280px;
     padding: 20px;
-    background-color: #333;
+    background-color: #333; /* Dark background */
     color: white;
-    height: 100%; /**/
-    flex-shrink: 0; /* Prevents sidebar from shrinking */
-    overflow-y: auto; /* Allows scrolling if filters get long */
+    height: 100%; 
+    flex-shrink: 0; /* Prevents the sidebar from getting squashed */
+    overflow-y: auto; /* Adds scrollbar if filters exceed screen height */
 }
 
+/* Grouping for category/location sections */
 .filter-group {
     margin-bottom: 25px;
     padding-bottom: 10px;
-    border-bottom: 1px solid #555;
+    border-bottom: 1px solid #555; /* Separator line */
 }
 
 .filter-group h3 {
@@ -31,8 +36,9 @@
     font-size: 1.2em;
 }
 
+/* Individual filter item labels */
 .filter-options label {
-    display: block;
+    display: block; /* Stacks items vertically */
     margin-bottom: 5px;
     font-size: 0.9em;
     cursor: pointer;
@@ -43,40 +49,33 @@
     margin-right: 8px;
 }
 
+/* "Apply Filters" Button styling */
 .apply-btn {
     width: 100%;
     padding: 10px;
-    background-color: #007bff;
+    background-color: #007bff; /* Blue brand color */
     color: white;
     border: none;
     cursor: pointer;
     font-size: 1em;
     border-radius: 4px;
     margin-top: 20px;
-    transition: background-color 0.2s;
+    transition: background-color 0.2s; /* Smooth hover effect */
 }
 
 .apply-btn:hover {
-    background-color: #0056b3;
+    background-color: #0056b3; /* Darker blue on hover */
 }
 
-/* --- Results Feed Styles --- */
+/* =========================================================
+   3. RESULTS FEED (CONTENT AREA)
+   ========================================================= */
 .results-feed {
-    flex-grow: 1; /* Takes up all remaining space */
+    flex-grow: 1; /* Occupies all remaining horizontal space */
     padding: 20px;
     min-height: 100%;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-}
-
-.feed-header #result-count {
-    color: #333; 
-    font-weight: bold;
-}
-
-.feed-header h2 {
-    color: #333; 
-    margin-bottom: 0;
+    overflow-y: auto; /* Independent scrolling for results */
+    overscroll-behavior: contain; /* Prevents scroll chaining to parent */
 }
 
 .feed-header {
@@ -85,59 +84,70 @@
     padding-bottom: 10px;
 }
 
+.feed-header h2 {
+    color: #333; 
+    margin-bottom: 0;
+}
+
+.feed-header #result-count {
+    color: #333; 
+    font-weight: bold;
+}
+
+/* Grid container for the result cards */
 .results-list {
     display: grid;
-    /* Two-column layout */
-    grid-template-columns: 1;
-    gap: 30px;
+    grid-template-columns: 1; /* Single column layout */
+    gap: 30px; /* Space between cards */
     max-width: 900px;
     padding-bottom: 50px;
 }
 
-/* --- Result Card Styles --- */
+/* =========================================================
+   4. CARD COMPONENT STYLES
+   ========================================================= */
 .result-card {
-    display: flex;
+    display: flex; /* Horizontal layout: Image Left, Text Right */
     border: 1px solid #ccc;
     background-color: white; 
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* Subtle drop shadow */
     border-radius: 8px;
-    overflow: hidden;
+    overflow: hidden; /* Clips image corners to match border-radius */
     min-height: 180px;
     width: 100%;
 }
 
+/* Card Image Wrapper */
 .card-image {
-    width: 200px; /* Fixed width for the image */
-    min-width: 200px; 
+    width: 200px; 
+    min-width: 200px; /* Ensures image area stays fixed width */
     height: 250px;
     overflow: hidden;
-    flex-shrink: 0; /* Prevents image from shrinking */
+    flex-shrink: 0; 
 }
 
 .card-image img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: cover; /* Crops image to fill container without distortion */
 }
 
+/* Card Content/Text Wrapper */
 .card-details {
-    /* Allow details to take the rest of the space */
     width: 300px; 
-    flex-grow: 1; 
+    flex-grow: 1; /* Fills remaining width of the card */
     padding: 15px;
-    /* Align content to the left */
     text-align: left;
 }
 
 .card-details h4 {
     margin-top: 0;
-    color: #333; /* Change this value for the result title color */
+    color: #333; 
     font-size: 1.2em;
 }
 
 .card-details p {
     font-size: 0.9em;
-    color: #555; /* Change this value for the description text color */
+    color: #555; 
     margin-bottom: 5px;
 }
-
