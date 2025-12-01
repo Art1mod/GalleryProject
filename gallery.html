@@ -11,7 +11,6 @@
     <link rel="stylesheet" href="css/scrollsnap.css"> 
     <link rel="stylesheet" href="css/searchtool.css">
     <link rel="stylesheet" href="css/buttonanim.css">
-
 </head>
 <body>
     <header class="site-header">
@@ -23,8 +22,7 @@
             </a>
             <nav>
                 <ul class="nav-menu">
-                    <li><a href="AboutUs.html" class="shake-btn">About Us</a>
-                    </li>
+                    <li><a href="AboutUs.html" class="shake-btn">About Us</a></li>
                 </ul>
             </nav>
         </div>
@@ -43,6 +41,7 @@
                 <p class="quote">"The world reveals its beauty to those who dare to wander."</p>
             </footer>
         </section>
+
         <section class="page-section menu-section" id="section-menu">
             <main class="gallery-container">
                 <aside class="filter-sidebar">
@@ -69,11 +68,11 @@
             </main>
         </section>
     </div>
+    
     <script src="script.js"></script> 
     <script src="searchtool.js?v=6"></script>
 </body>
 </html>
-
 
 <script>
 const searchInput = document.querySelector('.search-input');
@@ -88,12 +87,12 @@ const infoItems = [
 
 const STORAGE_KEY = 'searchHistory';
 
-// Load history from localStorage
+// Retrieve search history from local storage or return empty array
 function getHistory() {
     return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
 }
 
-// Save a new search term to history (limit 3)
+// Add a new term to history (removes duplicates, keeps latest 3)
 function saveHistory(term) {
     let history = getHistory();
     history = history.filter(item => item.toLowerCase() !== term.toLowerCase());
@@ -102,7 +101,7 @@ function saveHistory(term) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
 }
 
-// Delete a single history item
+// Remove a specific item from history and refresh the view
 function deleteHistoryItem(term) {
     let history = getHistory();
     history = history.filter(item => item.toLowerCase() !== term.toLowerCase());
@@ -110,7 +109,7 @@ function deleteHistoryItem(term) {
     showResults();
 }
 
-// Select an item from dropdown
+// Handle selection of a search item (redirects to results page)
 function selectItem(item) {
     searchInput.value = item;
     resultsContainer.style.display = 'none';
@@ -118,20 +117,20 @@ function selectItem(item) {
     window.location.href = `search-result.html?q=${encodeURIComponent(item)}`;
 }
 
-// Show results or history
+// Render the dropdown list (shows either History or Matching Items)
 function showResults() {
     const query = searchInput.value.toLowerCase();
     resultsContainer.innerHTML = '';
 
     let itemsToShow = [];
-    let isHistory = false; // Flag to indicate items are from history
+    let isHistory = false; // Flag to check if we are displaying history
 
     if(query === '') {
-        // Show search history if input is empty
+        // Input is empty: Show recent history
         itemsToShow = getHistory();
         isHistory = true;
     } else {
-        // Show filtered infoItems
+        // Input exists: Filter the infoItems array
         itemsToShow = infoItems.filter(item => item.toLowerCase().includes(query));
     }
 
@@ -143,23 +142,23 @@ function showResults() {
         li.style.padding = '6px 10px';
         li.style.cursor = 'pointer';
 
-        // Click on the entire line triggers selectItem
+        // Clicking the row triggers selection
         li.addEventListener('click', () => selectItem(item));
 
-        // Text span with CSS class
+        // Create text span
         const spanText = document.createElement('span');
         spanText.textContent = item;
-        spanText.classList.add('text'); // <- class for flex-grow in CSS
+        spanText.classList.add('text'); 
         li.appendChild(spanText);
 
-        // Only add delete button for history items
+        // If displaying history, add a delete (X) button
         if(isHistory) {
             const deleteBtn = document.createElement('span');
             deleteBtn.textContent = '×';
             deleteBtn.classList.add('delete-btn');
 
             deleteBtn.addEventListener('click', (e) => {
-                e.stopPropagation(); // prevent triggering selectItem
+                e.stopPropagation(); // Prevent triggering the row click
                 deleteHistoryItem(item);
             });
 
@@ -172,19 +171,18 @@ function showResults() {
     resultsContainer.style.display = itemsToShow.length > 0 ? 'block' : 'none';
 }
 
-// Show dropdown when typing
+// Event Listeners for Search Interaction
 searchInput.addEventListener('input', showResults);
-
-// Show dropdown when user focuses on input
 searchInput.addEventListener('focus', showResults);
 
-// Hide results if clicking outside
+// Hide dropdown if user clicks outside the component
 document.addEventListener('click', (e) => {
     if(!searchInput.contains(e.target) && !resultsContainer.contains(e.target)) {
         resultsContainer.style.display = 'none';
     }
 });
 
+// Handle form submission (Enter key)
 document.querySelector('.search-form').addEventListener('submit', (e) => {
     e.preventDefault();
     const term = searchInput.value.trim();
@@ -193,30 +191,22 @@ document.querySelector('.search-form').addEventListener('submit', (e) => {
         window.location.href = `search-result.html?q=${encodeURIComponent(term)}`;
     }
 });
-document.addEventListener('click', (e) => {
-    if (!searchInput.contains(e.target) && !resultsContainer.contains(e.target)) {
-        resultsContainer.style.display = 'none';
-    }
-});
-
 </script>
 
 
 <script>
-/* --------- setup --------- */
-const scrollContainer = document.querySelector('.scroll-container'); // must exist
-const sections = Array.from(document.querySelectorAll('.page-section')); // list of sections
+/* --- Configuration & State --- */
+const scrollContainer = document.querySelector('.scroll-container'); // Main wrapper
+const sections = Array.from(document.querySelectorAll('.page-section')); // List of sections
 let isScrolling = false;
 let rafId = null;
 
-/* --------- helper: get target top relative to container --------- */
+/* --- Helper: Get target top position relative to container --- */
 function getTargetTopWithinContainer(target) {
-  // top relative to the container's scrollTop
-  return target.offsetTop; // works if sections are direct children of scrollContainer
-  // if you find it's off by header height, subtract headerHeight: return target.offsetTop - header.offsetHeight;
+  return target.offsetTop; 
 }
 
-/* --------- smooth animation (adjust duration ms) --------- */
+/* --- Smooth Animation Function (Custom Easing) --- */
 function smoothScrollTo(targetTop, duration = 100) {
   cancelAnimationFrame(rafId);
   const start = scrollContainer.scrollTop;
@@ -226,9 +216,11 @@ function smoothScrollTo(targetTop, duration = 100) {
   function animate(time) {
     const elapsed = time - startTime;
     const progress = Math.min(elapsed / duration, 1);
-    // easeInOutCubic
+    
+    // Ease-in-out cubic function for smoother feel
     const t = progress;
     const ease = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    
     scrollContainer.scrollTop = start + change * ease;
 
     if (progress < 1) {
@@ -241,7 +233,7 @@ function smoothScrollTo(targetTop, duration = 100) {
   rafId = requestAnimationFrame(animate);
 }
 
-/* --------- scrollToSection using the smoother function --------- */
+/* --- Trigger Scroll to Specific Section ID --- */
 function scrollToSection(id, duration = 100) {
   if (isScrolling) return;
   const target = document.getElementById(id);
@@ -251,45 +243,47 @@ function scrollToSection(id, duration = 100) {
   smoothScrollTo(top, duration);
 }
 
-/* --------- wheel handling: go to next/prev section --------- */
-/* --------- wheel handling: go to next/prev section --------- */
-/* --------- wheel handling: go to next/prev section --------- */
+/* --- Wheel Event Handler (The Core Logic) --- */
 let wheelTimeout = null;
 
 scrollContainer.addEventListener('wheel', (e) => {
-    // 1. Находим зоны, где блокировать скролл НЕЛЬЗЯ
-    const sidebar = document.querySelector('.filter-sidebar'); // Твое меню
-    const resultsFeed = document.querySelector('.results-feed'); // Твои результаты
-    const categoryFilters = document.getElementById('category-filters'); // На всякий случай сами списки
+    // 1. Define Exclusion Zones: Elements where we must NOT hijack the scroll
+    const sidebar = document.querySelector('.filter-sidebar'); 
+    const resultsFeed = document.querySelector('.results-feed'); 
+    const categoryFilters = document.getElementById('category-filters'); 
     const locationFilters = document.getElementById('location-filters');
 
-    // 2. Функция проверки: находится ли курсор внутри элемента?
+    // 2. Helper to check if cursor is over an element
     function isOverElement(el) {
         return el && el.contains(e.target);
     }
 
-    // 3. ГЛАВНОЕ ИЗМЕНЕНИЕ:
-    // Мы убрали проверку высоты. Просто: если мышь над меню или над результатами —
-    // немедленно прекращаем работу скрипта и отдаем управление браузеру.
+    // 3. CRITICAL CHECK:
+    // If the mouse is over the sidebar or the results list, stop the script immediately.
+    // We return early to let the browser handle standard scrolling for these inner elements.
     if (isOverElement(sidebar) || isOverElement(resultsFeed) || isOverElement(categoryFilters) || isOverElement(locationFilters)) {
         e.stopPropagation(); 
-        return; // ВЫХОДИМ, разрешаем стандартный скролл
+        return; // EXIT: Allow default browser behavior
     }
 
-    /* --- Дальше работает только если мышь НЕ над меню и НЕ над контентом --- */
+    /* --- Logic below runs only if mouse is NOT over an exclusion zone --- */
     
-    e.preventDefault(); // Блокируем, чтобы переключить слайд
+    e.preventDefault(); // Block default scroll to perform custom section snap
     
     if (isScrolling) return;
 
+    // Calculate current position and determine next section
     const currentScrollTop = scrollContainer.scrollTop;
     const sectionHeight = window.innerHeight;
     const currentIndex = Math.round(currentScrollTop / sectionHeight);
 
     let nextIndex = currentIndex;
+    
+    // Determine direction
     if (e.deltaY > 0) nextIndex = Math.min(sections.length - 1, currentIndex + 1);
     else if (e.deltaY < 0) nextIndex = Math.max(0, currentIndex - 1);
 
+    // Execute scroll if index changed
     if (nextIndex !== currentIndex) {
         scrollToSection(sections[nextIndex].id, 100);
     }
@@ -299,14 +293,11 @@ scrollContainer.addEventListener('wheel', (e) => {
 
 }, { passive: false });
 
-
-
-
-
-/* --------- optional: keyboard nav (arrow keys / pgup pgdown) --------- */
+/* --- Keyboard Navigation (Arrow Keys / Page Up/Down) --- */
 document.addEventListener('keydown', (e) => {
   if (isScrolling) return;
   const currentIndex = Math.round(scrollContainer.scrollTop / window.innerHeight);
+  
   if (e.key === 'ArrowDown' || e.key === 'PageDown') {
     const next = Math.min(sections.length - 1, currentIndex + 1);
     if (next !== currentIndex) scrollToSection(sections[next].id, 100);

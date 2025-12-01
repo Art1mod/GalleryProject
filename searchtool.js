@@ -1,7 +1,7 @@
-// =========================================================
-// 1. DATA STRUCTURE (The "Class" concept using objects/array)
-// =========================================================
-
+/**
+ * Main data array acting as the application's local database.
+ * Each object represents a unique landmark with properties used for rendering and filtering.
+ */
 const EXPLORE_DATA = [
     {
         id: 1,
@@ -706,42 +706,37 @@ const EXPLORE_DATA = [
         award-winning architecture and sweeping views of the region.
         `
     }
-    
-    // Add more data as needed...
 ];
 
-// Automatically extract unique filter options
+// Extract unique locations and categories from the data, remove duplicates, and sort alphabetically
 const LOCATIONS = [...new Set(EXPLORE_DATA.map(item => item.location))].sort();
 const CATEGORIES = [...new Set(EXPLORE_DATA.map(item => item.category))].sort();
 
-
-// =========================================================
-// 2. DOM REFERENCES & STATE
-// =========================================================
-
+// Select DOM elements for interaction and rendering
 const locationFiltersEl = document.getElementById('location-filters');
 const categoryFiltersEl = document.getElementById('category-filters');
 const resultsListEl = document.getElementById('results-list');
 const resultCountEl = document.getElementById('result-count');
 const applyBtn = document.getElementById('apply-filters-btn');
-
-/**/ 
 const resultsFeedEl = document.querySelector('.results-feed');
 
+// State object to track currently selected filters
 let activeFilters = {
     location: [],
     category: []
 };
 
-
-// =========================================================
-// 3. FILTERING & RENDERING LOGIC
-// =========================================================
-
+/**
+ * Dynamically generates checkbox inputs based on a data array.
+ * @param {Array} dataArray - List of strings (e.g., locations or categories).
+ * @param {HTMLElement} container - The DOM element where checkboxes will be injected.
+ * @param {String} filterType - The key used for state management ('location' or 'category').
+ */
 function generateFilters(dataArray, container, filterType) {
     container.innerHTML = '';
     
     dataArray.forEach(item => {
+        // Create a unique ID for the label/input pair
         const id = `${filterType}-${item.replace(/\s+/g, '-')}`;
         container.innerHTML += `
             <label for="${id}">
@@ -752,13 +747,19 @@ function generateFilters(dataArray, container, filterType) {
     });
 }
 
+/**
+ * Renders the filtered list of items as HTML cards.
+ * @param {Array} data - The array of objects to display.
+ */
 function renderResults(data) {
     resultsListEl.innerHTML = '';
     
+    // Display a message if no items match the criteria
     if (data.length === 0) {
         resultsListEl.innerHTML = '<p style="grid-column: 1 / -1; text-align: center; color: #555; padding: 50px;">No results found matching your criteria.</p>';
     }
 
+    // Loop through data and build the HTML structure for each card
     data.forEach(item => {
         const cardHTML = `
             <div class="result-card">
@@ -780,13 +781,17 @@ function renderResults(data) {
         resultsListEl.innerHTML += cardHTML;
     });
     
+    // Update the counter showing total results
     resultCountEl.textContent = data.length;
 }
 
-
+/**
+ * Filters the global data based on the `activeFilters` state and triggers a re-render.
+ */
 function applyFilters() {
     let filteredData = EXPLORE_DATA.filter(item => {
-        // Pass if no filters are selected OR if the item's property is in the active filters list
+        // Check if the item matches the active filters
+        // Logic: Return true if no filters are selected OR if the item exists in the selected array
         const passesLocation = activeFilters.location.length === 0 || activeFilters.location.includes(item.location);
         const passesCategory = activeFilters.category.length === 0 || activeFilters.category.includes(item.category);
         
@@ -796,34 +801,38 @@ function applyFilters() {
     renderResults(filteredData);
 }
 
+/**
+ * Handles changes to checkbox inputs and updates the state object.
+ * @param {Event} e - The change event.
+ */
 function handleFilterChange(e) {
     if (e.target.type === 'checkbox') {
         const type = e.target.getAttribute('data-filter-type');
         const value = e.target.value;
         
         if (e.target.checked) {
+            // Add value to the active filters array
             activeFilters[type].push(value);
         } else {
+            // Remove value from the active filters array
             activeFilters[type] = activeFilters[type].filter(v => v !== value);
         }
     }
 }
 
-
-// =========================================================
-// 4. INITIALIZATION
-// =========================================================
-
+// Initialize application when the DOM is fully loaded
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. Generate the filter options in the sidebar
+    // 1. Populate sidebar with filter options
     generateFilters(LOCATIONS, locationFiltersEl, 'location');
     generateFilters(CATEGORIES, categoryFiltersEl, 'category');
     
-    // 2. Initial render of all results
+    // 2. Perform initial render with all data
     applyFilters();
     
-    // 3. Attach event listeners
+    // 3. Set up event listeners for user interaction
     locationFiltersEl.addEventListener('change', handleFilterChange);
     categoryFiltersEl.addEventListener('change', handleFilterChange);
+    
+    // Note: This button triggers the visual update based on the current state
     applyBtn.addEventListener('click', applyFilters); 
 });

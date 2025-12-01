@@ -1,14 +1,16 @@
-﻿/* details.css - Стили для страницы одной достопримечательности */
+﻿/* =========================================================
+   1. MAIN PAGE LAYOUT & TYPOGRAPHY
+   ========================================================= */
 
-/* Основной контейнер */
+/* Main wrapper for the landmark details content */
 .detail-page-container {
     max-width: 1000px;
-    margin: 30px auto;
+    margin: 30px auto; /* Centers the container */
     padding: 0 20px;
-    font-family: sans-serif; /* Или твой основной шрифт */
+    font-family: sans-serif; /* Default font stack */
 }
 
-/* Кнопка "Назад" */
+/* "Back to Gallery" Navigation Button */
 .back-button {
     display: inline-block;
     margin-bottom: 20px;
@@ -20,10 +22,14 @@
 }
 
     .back-button:hover {
-        color: #d80032; /* Твой красный цвет */
+        color: #d80032; /* Highlight color on hover (Red) */
     }
 
-/* Верхняя часть (Картинка + Инфо) */
+/* =========================================================
+   2. TOP SECTION (IMAGE + INFO)
+   ========================================================= */
+
+/* Flex container for the main image and metadata */
 .detail-top-section {
     display: flex;
     gap: 40px;
@@ -31,7 +37,7 @@
     align-items: flex-start;
 }
 
-/* Блок картинки */
+/* Left Column: Image Container */
 .detail-image-box {
     flex: 1;
     min-width: 300px;
@@ -41,13 +47,13 @@
         width: 100%;
         height: auto;
         border-radius: 8px;
-        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1); /* Soft shadow */
         border: 1px solid #ddd;
     }
 
-/* Блок информации справа */
+/* Right Column: Information Container */
 .detail-info-box {
-    flex: 1.2;
+    flex: 1.2; /* Takes up slightly more width than the image */
 }
 
     .detail-info-box h1 {
@@ -57,15 +63,15 @@
         color: #333;
     }
 
-/* Список характеристик */
+/* List of Attributes (Location, Category, etc.) */
 .info-list {
-    list-style: none;
+    list-style: none; /* Removes bullet points */
     padding: 0;
 }
 
     .info-list li {
         padding: 15px 0;
-        border-bottom: 1px solid #eee;
+        border-bottom: 1px solid #eee; /* Divider lines */
         font-size: 18px;
         color: #555;
     }
@@ -75,7 +81,9 @@
             margin-right: 10px;
         }
 
-/* Описание снизу */
+/* =========================================================
+   3. DESCRIPTION SECTION
+   ========================================================= */
 .detail-description h2 {
     font-size: 24px;
     margin-bottom: 15px;
@@ -83,42 +91,48 @@
 
 .detail-description p {
     font-size: 18px;
-    line-height: 1.6;
+    line-height: 1.6; /* Improved readability */
     color: #444;
     margin-bottom: 20px;
 }
 
-/* Мобильная версия */
+/* Mobile Responsiveness for Main Layout */
 @media (max-width: 768px) {
     .detail-top-section {
-        flex-direction: column;
+        flex-direction: column; /* Stacks image and info vertically */
     }
 }
+
+/* Hover effect for the main detail image */
 #detail-image {
     cursor: pointer;
     transition: transform 0.2s;
 }
 
     #detail-image:hover {
-        transform: scale(1.01);
+        transform: scale(1.01); /* Slight zoom on hover */
     }
 
-/* Фон модального окна */
+/* =========================================================
+   4. MODAL (LIGHTBOX/CAROUSEL) STYLES
+   ========================================================= */
+
+/* Modal Overlay Background */
 .modal {
-    display: none; /* Скрыто по умолчанию */
+    display: none; /* Hidden by default */
     position: fixed;
     z-index: 2000;
     left: 0;
     top: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(15, 23, 42, 0.95); /* Темно-синий фон */
+    background-color: rgba(15, 23, 42, 0.95); /* Dark Blue opaque background */
     flex-direction: column;
     justify-content: space-between;
     padding: 20px 0;
 }
 
-/* Верхняя панель */
+/* Top Bar: Controls and Counter */
 .modal-header {
     display: flex;
     justify-content: center;
@@ -128,6 +142,7 @@
     padding-top: 10px;
 }
 
+/* Generic Blue Button Style */
 .blue-btn {
     background-color: #007bff;
     color: white;
@@ -142,6 +157,7 @@
         background-color: #0056b3;
     }
 
+/* Image Counter Display */
 .modal-counter-box {
     color: white;
     text-align: center;
@@ -154,9 +170,9 @@
     margin-top: 2px;
 }
 
-/* Карусель (центр) */
+/* Center Carousel Area */
 .modal-carousel {
-    flex-grow: 1;
+    flex-grow: 1; /* Fills available vertical space */
     display: flex;
     justify-content: center;
     align-items: center;
@@ -165,20 +181,22 @@
     overflow: hidden;
 }
 
+/* The Central Active Image */
 .main-img {
     height: 70vh;
     max-width: 60%;
-    object-fit: contain;
+    object-fit: contain; /* Ensures entire image is visible */
     box-shadow: 0 0 30px rgba(0,0,0,0.8);
     z-index: 2;
     border: 1px solid #444;
 }
 
+/* Side Images (Previews) */
 .side-img {
     height: 30vh;
     width: 30vh;
     object-fit: cover;
-    opacity: 0.4;
+    opacity: 0.4; /* Dimmed */
     cursor: pointer;
     transition: 0.3s;
     border-radius: 8px;
@@ -189,7 +207,7 @@
         transform: scale(1.05);
     }
 
-/* Нижняя панель */
+/* Bottom Bar: Navigation Arrows */
 .modal-footer {
     display: flex;
     justify-content: center;
@@ -201,14 +219,14 @@
     color: white;
     font-size: 40px;
     cursor: pointer;
-    user-select: none;
+    user-select: none; /* Prevents text selection on double click */
 }
 
     .arrow-icon:hover {
         color: #007bff;
     }
 
-/* Крестик закрытия */
+/* Close Button (X) */
 .close-modal {
     position: absolute;
     top: 20px;
@@ -220,14 +238,14 @@
     z-index: 3000;
 }
 
-/* Мобильная версия */
+/* Mobile Responsiveness for Modal */
 @media (max-width: 768px) {
     .side-img {
-        display: none;
+        display: none; /* Hide side previews on small screens */
     }
-    /* Скрываем боковые фото */
+    
     .main-img {
-        max-width: 95%;
+        max-width: 95%; /* Maximize main image size */
         height: auto;
     }
 }
