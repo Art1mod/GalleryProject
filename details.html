@@ -9,11 +9,7 @@
     <link rel="stylesheet" href="css/details.css">
 </head>
 <style>
-<<<<<<< HEAD
     /*1. NAVIGATION & BRANDING STYLES*/
-=======
-    /* === СТИЛИ НАВИГАЦИИ === */
->>>>>>> origin/main
     a.nav-brand, a.nav-brand:visited, a.nav-brand:hover, a.nav-brand:active {
         color: inherit !important;
         text-decoration: none !important;
@@ -35,15 +31,9 @@
         text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
     }
 
-<<<<<<< HEAD
     /*2. GALLERY INTERACTIVE ELEMENTS*/
 
     /* "Show more photos" Button Styling */
-=======
-    /* === СТИЛИ ГАЛЕРЕИ И КНОПОК === */
-
-    /* Кнопка "Show more photos" */
->>>>>>> origin/main
     .show-photos-btn {
         display: block;
         width: 100%;
@@ -68,28 +58,17 @@
     
     /* The Modal Background (Overlay) */
     .modal {
-<<<<<<< HEAD
         display: none; /* Hidden by default */
-=======
-        display: none;
->>>>>>> origin/main
         position: fixed;
         z-index: 9999; /* Sit on top of everything */
         left: 0;
         top: 0;
         width: 100%;
         height: 100%;
-<<<<<<< HEAD
         background-color: rgba(0, 0, 0, 0.9); /* Black background with slight opacity */
     }
 
     /* The Image inside the Modal */
-=======
-        background-color: rgba(0, 0, 0, 0.95);
-    }
-
-    /* Картинка в модальном окне */
->>>>>>> origin/main
     .modal-content {
         margin: auto;
         display: block;
@@ -103,11 +82,7 @@
         box-shadow: 0 0 20px rgba(255,255,255,0.1);
     }
 
-<<<<<<< HEAD
     /* The Close Button (X) */
-=======
-    /* Крестик закрытия */
->>>>>>> origin/main
     .close-modal {
         position: absolute;
         top: 20px;
@@ -124,11 +99,7 @@
         color: #bbb;
     }
 
-<<<<<<< HEAD
     /* "Next Photo" Button inside Modal */
-=======
-    /* Кнопка NEXT (Поднята выше - bottom: 80px) */
->>>>>>> origin/main
     .next-btn {
         position: absolute;
         bottom: 80px;
@@ -149,13 +120,9 @@
         background-color: #0056b3;
     }
 
-<<<<<<< HEAD
     /*4. ANIMATIONS*/
     
     /* Zoom-in effect for the modal image */
-=======
-    /* Анимация */
->>>>>>> origin/main
     .modal-content {
         animation-name: zoom;
         animation-duration: 0.3s;
@@ -1415,7 +1382,6 @@
         const params = new URLSearchParams(window.location.search);
         const currentId = parseInt(params.get('id'));
 
-<<<<<<< HEAD
         // DATA RETRIEVAL
         // Attempt to find the specific landmark in the global data array using the ID.
         let item = EXPLORE_DATA.find(place => place.id === currentId);
@@ -1442,16 +1408,6 @@
         let currentGalleryImages = [];
 
         //  RENDER CONTENT TO DOM
-=======
-        // === ИЩЕМ ОБЪЕКТ ===
-        let item = EXPLORE_DATA.find(place => place.id === currentId);
-
-        // Переменные для галереи
-        let currentGalleryIndex = 0;
-        let currentGalleryImages = [];
-
-        // === ЗАПОЛНЯЕМ СТРАНИЦУ ===
->>>>>>> origin/main
         if (item) {
             // Bind text and image data to HTML elements
             document.getElementById('detail-image').src = item.image;
@@ -1468,7 +1424,6 @@
             // Update browser tab title
             document.title = item.title + " - Explore Czech Republic";
 
-<<<<<<< HEAD
             // PREPARE GALLERY DATA
             // Use the specific 'gallery' array if it exists; otherwise, create a single-item array using the main image.
             if (item.gallery && item.gallery.length > 0) {
@@ -1486,59 +1441,31 @@
 
         // MODAL GALLERY LOGIC
 
-=======
-        // Подготовка галереи
-        if (item.gallery && item.gallery.length > 0) {
-        currentGalleryImages = item.gallery;
-        } else {
-        currentGalleryImages = [item.image];
-        }
-        } else {
-        document.querySelector('.detail-info-box').innerHTML = "<h1>Not Found</h1>";
-        document.getElementById('detail-image').style.display = 'none';
-        document.getElementById('open-gallery-btn').style.display = 'none';
-        }
-
-        // === ЛОГИКА ГАЛЕРЕИ ===
->>>>>>> origin/main
         const modal = document.getElementById("myModal");
         const modalImg = document.getElementById("img01");
         const btnOpen = document.getElementById("open-gallery-btn");
         const spanClose = document.getElementsByClassName("close-modal")[0];
         const btnNext = document.getElementById("next-photo-btn");
 
-<<<<<<< HEAD
         // Open Modal Handler
-=======
-        // Открыть
->>>>>>> origin/main
         btnOpen.onclick = function() {
             modal.style.display = "block";
             currentGalleryIndex = 0; // Reset index to the first image
             modalImg.src = currentGalleryImages[currentGalleryIndex];
         }
 
-<<<<<<< HEAD
         // Close Modal Handler (X Button)
-=======
-        // Закрыть
->>>>>>> origin/main
         spanClose.onclick = function() {
             modal.style.display = "none";
         }
 
-<<<<<<< HEAD
         // Close Modal Handler (Clicking Outside the Image)
-=======
-        // Закрыть кликом по фону
->>>>>>> origin/main
         modal.onclick = function(event) {
             if (event.target === modal) {
                 modal.style.display = "none";
             }
         }
 
-<<<<<<< HEAD
         // Next Image Navigation Handler
         btnNext.onclick = function(event) {
             // Stop propagation to prevent the modal background click handler from firing (which would close the modal)
@@ -1552,17 +1479,6 @@
             }
             modalImg.src = currentGalleryImages[currentGalleryIndex];
         }
-=======
-        // Кнопка Далее
-        btnNext.onclick = function(event) {
-        event.stopPropagation();
-        currentGalleryIndex++;
-        if (currentGalleryIndex >= currentGalleryImages.length) {
-        currentGalleryIndex = 0;
-        }
-        modalImg.src = currentGalleryImages[currentGalleryIndex];
-        }
->>>>>>> origin/main
     </script>
 </body>
 </html>
