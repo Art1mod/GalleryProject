@@ -249,3 +249,133 @@
         height: auto;
     }
 }
+
+/*1. NAVIGATION & BRANDING STYLES*/
+    a.nav-brand, a.nav-brand:visited, a.nav-brand:hover, a.nav-brand:active {
+        color: inherit !important;
+        text-decoration: none !important;
+    }
+
+    .word-explore {
+        color: #007BFF !important;
+    }
+
+    .word-czech {
+        color: #ffffff !important;
+    }
+
+    .word-republic {
+        color: #FF0000 !important;
+    }
+
+    .nav-brand span {
+        text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+    }
+
+    /*2. GALLERY INTERACTIVE ELEMENTS*/
+
+    /* "Show more photos" Button Styling */
+    .show-photos-btn {
+        display: block;
+        width: 100%;
+        margin-top: 15px;
+        padding: 12px 0;
+        background-color: transparent;
+        border: 1px solid #333;
+        border-radius: 5px;
+        color: #333;
+        font-size: 16px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-align: center;
+    }
+
+    .show-photos-btn:hover {
+        background-color: #f0f0f0;
+        border-color: #000;
+    }
+
+    /*3. MODAL (LIGHTBOX) STYLES*/
+    
+    /* The Modal Background (Overlay) */
+    .modal {
+        display: none; /* Hidden by default */
+        position: fixed;
+        z-index: 9999; /* Sit on top of everything */
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.9); /* Black background with slight opacity */
+    }
+
+    /* The Image inside the Modal */
+    .modal-content {
+        margin: auto;
+        display: block;
+        max-width: 90%;
+        max-height: 75vh; /* Место для кнопки снизу */
+        position: absolute;
+        top: 45%;
+        left: 50%;
+        transform: translate(-50%, -50%); /* Perfect centering */
+        border-radius: 5px;
+        box-shadow: 0 0 20px rgba(255,255,255,0.1);
+    }
+
+    /* The Close Button (X) */
+    .close-modal {
+        position: absolute;
+        top: 20px;
+        right: 35px;
+        color: #f1f1f1;
+        font-size: 40px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+        z-index: 10001;
+    }
+
+    .close-modal:hover {
+        color: #bbb;
+    }
+
+    /* "Next Photo" Button inside Modal */
+    .next-btn {
+        position: absolute;
+        bottom: 80px;
+        left: 50%;
+        transform: translateX(-50%);
+        background-color: #007BFF;
+        color: white;
+        padding: 12px 40px;
+        border: none;
+        border-radius: 30px;
+        font-size: 18px;
+        cursor: pointer;
+        z-index: 10000;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    }
+
+    .next-btn:hover {
+        background-color: #0056b3;
+    }
+
+    /*4. ANIMATIONS*/
+    
+    /* Zoom-in effect for the modal image */
+    .modal-content {
+        animation-name: zoom;
+        animation-duration: 0.3s;
+    }
+
+    @keyframes zoom {
+        from {
+            transform: translate(-50%, -50%) scale(0.8);
+            opacity: 0;
+        }
+        to {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+        }
+    }
